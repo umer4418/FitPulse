@@ -1,65 +1,99 @@
 import 'package:flutter/material.dart';
-import 'app_routes.dart';
-import 'home.dart';
+import 'controllers/cardio_controller.dart';
 
-class CardioPage extends StatelessWidget {
+class CardioPage extends StatefulWidget {
   const CardioPage({super.key});
+
+  @override
+  State<CardioPage> createState() => _CardioPageState();
+}
+
+class _CardioPageState extends State<CardioPage> {
+  // ---------------- CONTROLLER ----------------
+  final CardioController controller = CardioController();
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor:const Color(0xFFF6F7F9),
+      backgroundColor: const Color(0xFF002300),
 
+      // ---------------- APP BAR ----------------
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF6F7F9),
+        backgroundColor: const Color(0xFF002300),
         elevation: 0,
+
         leading: IconButton(
           icon: const Icon(
             Icons.arrow_back,
-            color: Colors.black,
+            color: Colors.grey,
           ),
           onPressed: () {
             Navigator.pop(context);
           },
         ),
+
         title: const Text(
           "Cardio",
           style: TextStyle(
-            color: Colors.black,
+            color: Colors.white,
             fontWeight: FontWeight.bold,
           ),
         ),
+
         centerTitle: true,
       ),
 
+      // ---------------- BODY ----------------
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
+
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
-            // ---------------- CARDIO BANNER ----------------
+            // =====================================================
+            // CARDIO BANNER
+            // =====================================================
+
             Container(
               height: 190,
               width: double.infinity,
+
               decoration: BoxDecoration(
-                color: Colors.green,
+                color: const Color(0xFF001500),
                 borderRadius: BorderRadius.circular(25),
+                border: Border.all(
+                  color: Colors.green,
+                  width: 1,
+                ),
               ),
+
               child: Padding(
                 padding: const EdgeInsets.all(20),
+
                 child: Row(
                   children: [
 
                     Expanded(
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment:
+                        CrossAxisAlignment.start,
+
+                        mainAxisAlignment:
+                        MainAxisAlignment.center,
+
                         children: const [
+
                           Text(
                             "CARDIO",
                             style: TextStyle(
-                              color: Colors.white,
+                              color: Colors.lightGreenAccent,
                               fontSize: 28,
                               fontWeight: FontWeight.bold,
                             ),
@@ -68,9 +102,10 @@ class CardioPage extends StatelessWidget {
                           SizedBox(height: 8),
 
                           Text(
-                            "Boost your heart health\nand burn calories.",
+                            "Boost your heart health\n"
+                                "and burn calories.",
                             style: TextStyle(
-                              color: Colors.white,
+                              color: Colors.grey,
                               fontSize: 15,
                             ),
                           ),
@@ -80,7 +115,7 @@ class CardioPage extends StatelessWidget {
 
                     const Icon(
                       Icons.directions_run,
-                      color: Colors.white,
+                      color: Colors.lightGreenAccent,
                       size: 80,
                     ),
                   ],
@@ -90,9 +125,189 @@ class CardioPage extends StatelessWidget {
 
             const SizedBox(height: 25),
 
-            // ---------------- STATS ----------------
+            // =====================================================
+            // TIMER CARD
+            // =====================================================
+
+            Container(
+              width: double.infinity,
+
+              padding: const EdgeInsets.all(20),
+
+              decoration: BoxDecoration(
+                color: const Color(0xFF001500),
+                borderRadius: BorderRadius.circular(25),
+                border: Border.all(
+                  color: Colors.green.withOpacity(0.4),
+                  width: 1,
+                ),
+              ),
+
+              child: Column(
+                children: [
+
+                  const Text(
+                    "WORKOUT TIME",
+                    style: TextStyle(
+                      color: Colors.grey,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  // TIMER
+                  Text(
+                    controller.formattedTime,
+                    style: const TextStyle(
+                      color: Colors.lightGreenAccent,
+                      fontSize: 48,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  // ---------------- BUTTONS ----------------
+                  Row(
+                    mainAxisAlignment:
+                    MainAxisAlignment.center,
+
+                    children: [
+
+                      // START
+                      ElevatedButton(
+                        onPressed: controller.isRunning
+                            ? null
+                            : () {
+                          controller.startTimer(() {
+                            setState(() {});
+                          });
+                        },
+
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor:
+                          Colors.lightGreenAccent,
+                          foregroundColor: Colors.black,
+
+                          shape:
+                          RoundedRectangleBorder(
+                            borderRadius:
+                            BorderRadius.circular(20),
+                          ),
+                        ),
+
+                        child: const Text(
+                          "Start",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(width: 8),
+
+                      // STOP
+                      ElevatedButton(
+                        onPressed: controller.isRunning
+                            ? () {
+                          controller.stopTimer(() {
+                            setState(() {});
+                          });
+                        }
+                            : null,
+
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor:
+                          Colors.orange,
+                          foregroundColor:
+                          Colors.white,
+
+                          shape:
+                          RoundedRectangleBorder(
+                            borderRadius:
+                            BorderRadius.circular(20),
+                          ),
+                        ),
+
+                        child: const Text(
+                          "Stop",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(width: 8),
+
+                      // RESUME
+                      ElevatedButton(
+                        onPressed:
+                        !controller.isRunning &&
+                            controller.seconds > 0
+                            ? () {
+                          controller.resumeTimer(
+                                () {
+                              setState(() {});
+                            },
+                          );
+                        }
+                            : null,
+
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor:
+                          Colors.green,
+                          foregroundColor:
+                          Colors.white,
+
+                          shape:
+                          RoundedRectangleBorder(
+                            borderRadius:
+                            BorderRadius.circular(20),
+                          ),
+                        ),
+
+                        child: const Text(
+                          "Resume",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  // RESET
+                  TextButton(
+                    onPressed: () {
+                      controller.resetTimer(() {
+                        setState(() {});
+                      });
+                    },
+
+                    child: const Text(
+                      "Reset Timer",
+                      style: TextStyle(
+                        color: Colors.grey,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 25),
+
+            // =====================================================
+            // STATS
+            // =====================================================
+
             Row(
               children: [
+
                 _statCard(
                   Icons.local_fire_department,
                   "320",
@@ -119,15 +334,24 @@ class CardioPage extends StatelessWidget {
 
             const SizedBox(height: 30),
 
+            // =====================================================
+            // WORKOUT TITLE
+            // =====================================================
+
             const Text(
               "Cardio Workouts",
               style: TextStyle(
+                color: Colors.white,
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
               ),
             ),
 
             const SizedBox(height: 15),
+
+            // =====================================================
+            // WORKOUT CARDS
+            // =====================================================
 
             _workoutCard(
               Icons.directions_run,
@@ -164,7 +388,10 @@ class CardioPage extends StatelessWidget {
     );
   }
 
-  // ---------------- STAT CARD ----------------
+  // =========================================================
+  // STAT CARD
+  // =========================================================
+
   static Widget _statCard(
       IconData icon,
       String value,
@@ -176,15 +403,18 @@ class CardioPage extends StatelessWidget {
           vertical: 15,
           horizontal: 5,
         ),
+
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: const Color(0xFF2B2B2B),
           borderRadius: BorderRadius.circular(15),
         ),
+
         child: Column(
           children: [
+
             Icon(
               icon,
-              color: Colors.green,
+              color: Colors.lightGreenAccent,
               size: 25,
             ),
 
@@ -193,6 +423,7 @@ class CardioPage extends StatelessWidget {
             Text(
               value,
               style: const TextStyle(
+                color: Colors.white,
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
               ),
@@ -213,45 +444,66 @@ class CardioPage extends StatelessWidget {
     );
   }
 
-  // ---------------- WORKOUT CARD ----------------
+  // =========================================================
+  // WORKOUT CARD
+  // =========================================================
+
   static Widget _workoutCard(
       IconData icon,
       String title,
       String subtitle,
       ) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(15),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+      margin: const EdgeInsets.only(
+        bottom: 12,
       ),
+
+      padding: const EdgeInsets.all(15),
+
+      decoration: BoxDecoration(
+        color: const Color(0xFF001500),
+        borderRadius: BorderRadius.circular(18),
+
+        border: Border.all(
+          color: Colors.green.withOpacity(0.3),
+          width: 1,
+        ),
+      ),
+
       child: Row(
         children: [
 
+          // ICON
           Container(
             height: 55,
             width: 55,
+
             decoration: BoxDecoration(
-              color: Colors.green.withOpacity(0.15),
+              color: const Color(0xFF2B2B2B),
               borderRadius: BorderRadius.circular(15),
             ),
+
             child: Icon(
               icon,
-              color: Colors.green,
+              color: Colors.lightGreenAccent,
               size: 30,
             ),
           ),
 
           const SizedBox(width: 15),
 
+          // TEXT
           Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment:
+              CrossAxisAlignment.start,
+
               children: [
+
                 Text(
                   title,
                   style: const TextStyle(
+                    color: Colors.white,
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                   ),
@@ -270,16 +522,30 @@ class CardioPage extends StatelessWidget {
             ),
           ),
 
+          // START BUTTON
           ElevatedButton(
             onPressed: () {},
+
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.green,
-              foregroundColor: Colors.white,
+              backgroundColor:
+              Colors.lightGreenAccent,
+
+              foregroundColor: Colors.black,
+
+              elevation: 0,
+
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius:
+                BorderRadius.circular(20),
               ),
             ),
-            child: const Text("Start"),
+
+            child: const Text(
+              "Start",
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
         ],
       ),

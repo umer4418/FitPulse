@@ -7,32 +7,38 @@ class YogaPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F7F9),
+      backgroundColor: const Color(0xFF002300),
 
+      // ---------------- APP BAR ----------------
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF6F7F9),
+        backgroundColor: const Color(0xFF002300),
         elevation: 0,
+
         leading: IconButton(
           icon: const Icon(
             Icons.arrow_back,
-            color: Colors.black,
+            color: Colors.grey,
           ),
           onPressed: () {
             Navigator.pop(context);
           },
         ),
+
         title: const Text(
           "Yoga",
           style: TextStyle(
-            color: Colors.black,
+            color: Colors.white,
             fontWeight: FontWeight.bold,
           ),
         ),
+
         centerTitle: true,
       ),
 
+      // ---------------- BODY ----------------
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
+
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -41,24 +47,36 @@ class YogaPage extends StatelessWidget {
             Container(
               height: 190,
               width: double.infinity,
+
               decoration: BoxDecoration(
-                color: Colors.green,
+                color: const Color(0xFF001500),
                 borderRadius: BorderRadius.circular(25),
+                border: Border.all(
+                  color: Colors.green,
+                  width: 1,
+                ),
               ),
+
               child: Padding(
                 padding: const EdgeInsets.all(20),
+
                 child: Row(
                   children: [
 
                     Expanded(
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment:
+                        CrossAxisAlignment.start,
+
+                        mainAxisAlignment:
+                        MainAxisAlignment.center,
+
                         children: const [
+
                           Text(
                             "YOGA",
                             style: TextStyle(
-                              color: Colors.white,
+                              color: Colors.lightGreenAccent,
                               fontSize: 28,
                               fontWeight: FontWeight.bold,
                             ),
@@ -67,9 +85,10 @@ class YogaPage extends StatelessWidget {
                           SizedBox(height: 8),
 
                           Text(
-                            "Improve flexibility,\nbalance and relaxation.",
+                            "Improve flexibility,\n"
+                                "balance and relaxation.",
                             style: TextStyle(
-                              color: Colors.white,
+                              color: Colors.grey,
                               fontSize: 15,
                             ),
                           ),
@@ -79,7 +98,7 @@ class YogaPage extends StatelessWidget {
 
                     const Icon(
                       Icons.self_improvement,
-                      color: Colors.white,
+                      color: Colors.lightGreenAccent,
                       size: 80,
                     ),
                   ],
@@ -93,6 +112,7 @@ class YogaPage extends StatelessWidget {
             const Text(
               "Yoga Benefits",
               style: TextStyle(
+                color: Colors.white,
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
               ),
@@ -102,6 +122,7 @@ class YogaPage extends StatelessWidget {
 
             Row(
               children: [
+
                 _benefitCard(
                   Icons.accessibility_new,
                   "Flexibility",
@@ -125,15 +146,19 @@ class YogaPage extends StatelessWidget {
 
             const SizedBox(height: 30),
 
+            // ---------------- SESSIONS TITLE ----------------
             const Text(
               "Yoga Sessions",
               style: TextStyle(
+                color: Colors.white,
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
               ),
             ),
 
             const SizedBox(height: 15),
+
+            // ---------------- YOGA SESSIONS ----------------
 
             _yogaCard(
               Icons.wb_sunny,
@@ -170,7 +195,10 @@ class YogaPage extends StatelessWidget {
     );
   }
 
-  // ---------------- BENEFIT CARD ----------------
+  // =========================================================
+  // BENEFIT CARD
+  // =========================================================
+
   static Widget _benefitCard(
       IconData icon,
       String title,
@@ -178,17 +206,21 @@ class YogaPage extends StatelessWidget {
     return Expanded(
       child: Container(
         height: 105,
+
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: const Color(0xFF2B2B2B),
           borderRadius: BorderRadius.circular(18),
         ),
+
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment:
+          MainAxisAlignment.center,
+
           children: [
 
             Icon(
               icon,
-              color: Colors.green,
+              color: Colors.lightGreenAccent,
               size: 30,
             ),
 
@@ -197,6 +229,7 @@ class YogaPage extends StatelessWidget {
             Text(
               title,
               style: const TextStyle(
+                color: Colors.white,
                 fontWeight: FontWeight.bold,
                 fontSize: 12,
               ),
@@ -207,46 +240,68 @@ class YogaPage extends StatelessWidget {
     );
   }
 
-  // ---------------- YOGA CARD ----------------
+  // =========================================================
+  // YOGA CARD
+  // =========================================================
+
   static Widget _yogaCard(
       IconData icon,
       String title,
       String subtitle,
       ) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(15),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+      margin: const EdgeInsets.only(
+        bottom: 12,
       ),
+
+      padding: const EdgeInsets.all(15),
+
+      decoration: BoxDecoration(
+        color: const Color(0xFF001500),
+        borderRadius: BorderRadius.circular(18),
+
+        border: Border.all(
+          color: Colors.green.withOpacity(0.3),
+          width: 1,
+        ),
+      ),
+
       child: Row(
         children: [
+
+          // ---------------- ICON ----------------
 
           Container(
             height: 55,
             width: 55,
+
             decoration: BoxDecoration(
-              color: Colors.green.withOpacity(0.15),
+              color: const Color(0xFF2B2B2B),
               borderRadius: BorderRadius.circular(15),
             ),
+
             child: Icon(
               icon,
-              color: Colors.green,
+              color: Colors.lightGreenAccent,
               size: 30,
             ),
           ),
 
           const SizedBox(width: 15),
 
+          // ---------------- TEXT ----------------
+
           Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment:
+              CrossAxisAlignment.start,
+
               children: [
 
                 Text(
                   title,
                   style: const TextStyle(
+                    color: Colors.white,
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                   ),
@@ -265,16 +320,31 @@ class YogaPage extends StatelessWidget {
             ),
           ),
 
+          // ---------------- START BUTTON ----------------
+
           ElevatedButton(
             onPressed: () {},
+
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.green,
-              foregroundColor: Colors.white,
+              backgroundColor:
+              Colors.lightGreenAccent,
+
+              foregroundColor: Colors.black,
+
+              elevation: 0,
+
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius:
+                BorderRadius.circular(20),
               ),
             ),
-            child: const Text("Start"),
+
+            child: const Text(
+              "Start",
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
         ],
       ),
