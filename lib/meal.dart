@@ -536,7 +536,10 @@ class Meal extends StatelessWidget {
 
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          // Chart button action
+          Navigator.pushNamed(
+            context,
+            AppRoutes.graph,
+          );
         },
 
         backgroundColor: Colors.lightGreen,

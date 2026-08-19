@@ -1,4 +1,5 @@
 import 'package:domsbrunch/cardio.dart';
+import 'package:domsbrunch/graph.dart';
 import 'package:domsbrunch/yoga.dart';
 import 'package:flutter/material.dart';
 
@@ -21,6 +22,7 @@ class AppRoutes {
       '/strength_training';
   static const String cardio = '/cardio';
   static const String yoga = '/yoga';
+  static const String graph = '/graph';
 
   static Map<String, WidgetBuilder> routes = {
     home: (context) => const Home(),
@@ -31,5 +33,6 @@ class AppRoutes {
     const StrengthTraining(),
     cardio: (context) => const CardioPage(),
     yoga: (context) => const YogaPage(),
+    graph: (context) => const GraphPage(),
   };
 }

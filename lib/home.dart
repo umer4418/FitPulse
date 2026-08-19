@@ -9,7 +9,7 @@ class Home extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFF002300),
 
-      //  APP BAR
+      // APP BAR
       appBar: AppBar(
         backgroundColor: const Color(0xFF002300),
         elevation: 0,
@@ -71,7 +71,7 @@ class Home extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
 
-              //  Search box
+              // SEARCH BOX
               TextField(
                 decoration: InputDecoration(
                   hintText: "Search...",
@@ -99,34 +99,85 @@ class Home extends StatelessWidget {
 
               const SizedBox(height: 25),
 
-              //image List
+              // ---------------- CLICKABLE IMAGE LIST ----------------
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: [
-                    _foodItem(
-                      'assets/images/p1.jpg',
-                      'Vegitarians',
+
+                    // VEGETARIANS
+                    GestureDetector(
+                      onTap: () {
+                        _showCategoryMessage(
+                          context,
+                          "Vegetarians",
+                          "Vegetarian meals are rich in vegetables, fruits, grains and plant-based foods. They can provide important vitamins, minerals and fiber.",
+                        );
+                      },
+                      child: _foodItem(
+                        'assets/images/p1.jpg',
+                        'Vegitarians',
+                      ),
                     ),
 
-                    _foodItem(
-                      'assets/images/p2.jpg',
-                      'SeaFoods',
+                    // SEAFOODS
+                    GestureDetector(
+                      onTap: () {
+                        _showCategoryMessage(
+                          context,
+                          "SeaFoods",
+                          "Seafood is a good source of protein and can provide important nutrients such as omega-3 fatty acids.",
+                        );
+                      },
+                      child: _foodItem(
+                        'assets/images/p2.jpg',
+                        'SeaFoods',
+                      ),
                     ),
 
-                    _foodItem(
-                      'assets/images/p3.webp',
-                      'High-Protien',
+                    // HIGH PROTEIN
+                    GestureDetector(
+                      onTap: () {
+                        _showCategoryMessage(
+                          context,
+                          "High-Protein",
+                          "High-protein meals can support muscle growth, recovery and help you feel full for longer.",
+                        );
+                      },
+                      child: _foodItem(
+                        'assets/images/p3.webp',
+                        'High-Protien',
+                      ),
                     ),
 
-                    _foodItem(
-                      'assets/images/p4.webp',
-                      'keto',
+                    // KETO
+                    GestureDetector(
+                      onTap: () {
+                        _showCategoryMessage(
+                          context,
+                          "Keto",
+                          "Keto meals are generally low in carbohydrates and higher in fats and protein.",
+                        );
+                      },
+                      child: _foodItem(
+                        'assets/images/p4.webp',
+                        'keto',
+                      ),
                     ),
 
-                    _foodItem(
-                      'assets/images/p6.jpg',
-                      'Lunch',
+                    // LUNCH
+                    GestureDetector(
+                      onTap: () {
+                        _showCategoryMessage(
+                          context,
+                          "Lunch",
+                          "A balanced lunch can provide energy and nutrients to help you stay active throughout the day.",
+                        );
+                      },
+                      child: _foodItem(
+                        'assets/images/p6.jpg',
+                        'Lunch',
+                      ),
                     ),
                   ],
                 ),
@@ -145,6 +196,7 @@ class Home extends StatelessWidget {
                       color: Colors.white,
                     ),
                   ),
+
                   const Spacer(),
 
                   const SizedBox(width: 10),
@@ -158,7 +210,7 @@ class Home extends StatelessWidget {
 
               const SizedBox(height: 15),
 
-              //  MEAL CARD
+              // ---------------- MEAL CARD ----------------
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(12),
@@ -171,7 +223,7 @@ class Home extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
 
-                    // ---------------- IMAGE + FOLLOW BUTTON ----------------
+                    // IMAGE + FOLLOW BUTTON
                     Stack(
                       children: [
 
@@ -263,7 +315,7 @@ class Home extends StatelessWidget {
 
                           const SizedBox(height: 15),
 
-                          // ---------------- REACTIONS + COMMENTS ----------------
+                          // REACTIONS + COMMENTS
                           Row(
                             children: [
 
@@ -322,11 +374,13 @@ class Home extends StatelessWidget {
                               Container(
                                 child: Row(
                                   children: [
+
                                     const Icon(
                                       Icons.chat_bubble,
                                       color: Colors.white,
                                       size: 15,
                                     ),
+
                                     const SizedBox(width: 5),
 
                                     const Text(
@@ -339,11 +393,7 @@ class Home extends StatelessWidget {
                                     ),
                                   ],
                                 ),
-
-
                               ),
-
-
                             ],
                           ),
                         ],
@@ -355,43 +405,48 @@ class Home extends StatelessWidget {
 
               const SizedBox(height: 20),
 
-              //Nutritions
-
+              // NUTRITIONS
               const SizedBox(height: 15),
+
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      _nutritionCard(
-                        icon: Icons.local_fire_department,
-                          title: "calories",
-                          value: "430",
-                          unit: "kacl",
-                      ),
-                      _nutritionCard(
-                        icon: Icons.grain,
-                        title: "Protiens",
-                        value: "40",
-                        unit: "g",
-                      ),
-                      _nutritionCard(
-                        icon: Icons.local_fire_department,
-                        title: "carbs",
-                        value: "12",
-                        unit: "g",
-                      ),
-                      _nutritionCard(
-                        icon: Icons.local_fire_department,
-                        title: "Fats",
-                        value: "27.5",
-                        unit: "g",
-                      ),
-                    ],
-                  ),
+                child: Row(
+                  children: [
+
+                    _nutritionCard(
+                      icon: Icons.local_fire_department,
+                      title: "calories",
+                      value: "430",
+                      unit: "kacl",
+                    ),
+
+                    _nutritionCard(
+                      icon: Icons.grain,
+                      title: "Protiens",
+                      value: "40",
+                      unit: "g",
+                    ),
+
+                    _nutritionCard(
+                      icon: Icons.local_fire_department,
+                      title: "carbs",
+                      value: "12",
+                      unit: "g",
+                    ),
+
+                    _nutritionCard(
+                      icon: Icons.local_fire_department,
+                      title: "Fats",
+                      value: "27.5",
+                      unit: "g",
+                    ),
+                  ],
+                ),
               ),
+
               const SizedBox(height: 15),
 
-              //  MEAL CARD
+              // ---------------- SECOND MEAL CARD ----------------
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(12),
@@ -555,11 +610,13 @@ class Home extends StatelessWidget {
                               Container(
                                 child: Row(
                                   children: [
+
                                     const Icon(
                                       Icons.chat_bubble,
                                       color: Colors.white,
                                       size: 15,
                                     ),
+
                                     const SizedBox(width: 5),
 
                                     const Text(
@@ -572,11 +629,7 @@ class Home extends StatelessWidget {
                                     ),
                                   ],
                                 ),
-
-
                               ),
-
-
                             ],
                           ),
                         ],
@@ -587,13 +640,10 @@ class Home extends StatelessWidget {
               ),
 
               const SizedBox(height: 20),
-
-
             ],
           ),
         ),
       ),
-
 
       // NAV BAR
       bottomNavigationBar: BottomAppBar(
@@ -631,7 +681,6 @@ class Home extends StatelessWidget {
               ),
 
               // WORKOUT
-              // WORKOUT
               GestureDetector(
                 onTap: () {
                   Navigator.pushNamed(
@@ -662,12 +711,12 @@ class Home extends StatelessWidget {
 
               // MEAL
               GestureDetector(
-                  onTap: () {
-                    Navigator.pushNamed(
-                      context,
-                      AppRoutes.meal,
-                    );
-                  },
+                onTap: () {
+                  Navigator.pushNamed(
+                    context,
+                    AppRoutes.meal,
+                  );
+                },
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: const [
@@ -716,14 +765,18 @@ class Home extends StatelessWidget {
         ),
       ),
 
-//  BUTTON
+      // BUTTON
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          // Chart button action
+          Navigator.pushNamed(
+            context,
+            AppRoutes.graph,
+          );
         },
 
         backgroundColor: Colors.lightGreen,
         elevation: 5,
+
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(30),
         ),
@@ -735,11 +788,60 @@ class Home extends StatelessWidget {
         ),
       ),
 
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      floatingActionButtonLocation:
+      FloatingActionButtonLocation.centerDocked,
     );
   }
 
+  // ---------------- CATEGORY MESSAGE ----------------
+  void _showCategoryMessage(
+      BuildContext context,
+      String title,
+      String message,
+      ) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          backgroundColor: const Color(0xFF001500),
 
+          title: Text(
+            title,
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+
+          content: Text(
+            message,
+            style: const TextStyle(
+              color: Colors.grey,
+              fontSize: 15,
+              height: 1.4,
+            ),
+          ),
+
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: const Text(
+                "OK",
+                style: TextStyle(
+                  color: Colors.green,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  // ---------------- NUTRITION CARD ----------------
   Widget _nutritionCard({
     required IconData icon,
     required String title,
@@ -761,28 +863,33 @@ class Home extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+
           Container(
             width: 55,
             height: 55,
+
             decoration: BoxDecoration(
               color: const Color(0xFF2B2B2B),
               borderRadius: BorderRadius.circular(18),
             ),
+
             child: Icon(
               icon,
               color: Colors.orange,
               size: 28,
             ),
           ),
+
           const SizedBox(height: 10),
-                    Text(
-                      title,
-                      style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w500,
-                      ),
-                    ),
+
+          Text(
+            title,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 18,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
 
           const SizedBox(height: 12),
 
@@ -818,7 +925,8 @@ class Home extends StatelessWidget {
       ),
     );
   }
-  // food items
+
+  // ---------------- FOOD ITEMS ----------------
   Widget _foodItem(
       String imagePath,
       String name,
@@ -848,9 +956,7 @@ class Home extends StatelessWidget {
               fontWeight: FontWeight.w500,
             ),
           ),
-
         ],
-
       ),
     );
   }

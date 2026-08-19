@@ -13,7 +13,6 @@ class Profile extends StatefulWidget {
 }
 
 class _ProfileState extends State<Profile> {
-
   // ============================================================
   // PROFILE DATA
   // ============================================================
@@ -35,9 +34,7 @@ class _ProfileState extends State<Profile> {
   Future<void> pickProfileImage() async {
     final ImagePicker picker = ImagePicker();
 
-    final XFile? image = await picker.pickImage(
-      source: ImageSource.gallery,
-    );
+    final XFile? image = await picker.pickImage(source: ImageSource.gallery);
 
     if (image != null) {
       setState(() {
@@ -51,24 +48,17 @@ class _ProfileState extends State<Profile> {
   // ============================================================
 
   void showCreateProfile() {
+    final TextEditingController nameController = TextEditingController();
 
-    final TextEditingController nameController =
-    TextEditingController();
+    final TextEditingController emailController = TextEditingController();
 
-    final TextEditingController emailController =
-    TextEditingController();
+    final TextEditingController phoneController = TextEditingController();
 
-    final TextEditingController phoneController =
-    TextEditingController();
+    final TextEditingController heightController = TextEditingController();
 
-    final TextEditingController heightController =
-    TextEditingController();
+    final TextEditingController weightController = TextEditingController();
 
-    final TextEditingController weightController =
-    TextEditingController();
-
-    final TextEditingController messageController =
-    TextEditingController();
+    final TextEditingController messageController = TextEditingController();
 
     File? newProfileImage;
 
@@ -78,33 +68,26 @@ class _ProfileState extends State<Profile> {
       backgroundColor: const Color(0xFF001500),
 
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(30),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
       ),
 
       builder: (context) {
-
         return StatefulBuilder(
           builder: (context, setModalState) {
-
             return Padding(
               padding: EdgeInsets.only(
                 left: 20,
                 right: 20,
                 top: 25,
-                bottom:
-                MediaQuery.of(context).viewInsets.bottom + 20,
+                bottom: MediaQuery.of(context).viewInsets.bottom + 20,
               ),
 
               child: SingleChildScrollView(
                 child: Column(
                   children: [
-
                     // ==================================================
                     // TITLE
                     // ==================================================
-
                     const Text(
                       "Create New Profile",
                       style: TextStyle(
@@ -119,30 +102,23 @@ class _ProfileState extends State<Profile> {
                     // ==================================================
                     // PROFILE IMAGE
                     // ==================================================
-
                     GestureDetector(
                       onTap: () async {
+                        final ImagePicker picker = ImagePicker();
 
-                        final ImagePicker picker =
-                        ImagePicker();
-
-                        final XFile? image =
-                        await picker.pickImage(
+                        final XFile? image = await picker.pickImage(
                           source: ImageSource.gallery,
                         );
 
                         if (image != null) {
-
                           setModalState(() {
-                            newProfileImage =
-                                File(image.path);
+                            newProfileImage = File(image.path);
                           });
                         }
                       },
 
                       child: Stack(
                         children: [
-
                           Container(
                             width: 110,
                             height: 110,
@@ -159,18 +135,17 @@ class _ProfileState extends State<Profile> {
                             child: ClipOval(
                               child: newProfileImage != null
                                   ? Image.file(
-                                newProfileImage!,
-                                fit: BoxFit.cover,
-                              )
+                                      newProfileImage!,
+                                      fit: BoxFit.cover,
+                                    )
                                   : Image.asset(
-                                "assets/images/Umerpic.jpeg",
-                                fit: BoxFit.cover,
-                              ),
+                                      "assets/images/Umerpic.jpeg",
+                                      fit: BoxFit.cover,
+                                    ),
                             ),
                           ),
 
                           // CAMERA BUTTON
-
                           Positioned(
                             bottom: 0,
                             right: 0,
@@ -184,8 +159,7 @@ class _ProfileState extends State<Profile> {
                                 shape: BoxShape.circle,
 
                                 border: Border.all(
-                                  color:
-                                  const Color(0xFF001500),
+                                  color: const Color(0xFF001500),
                                   width: 3,
                                 ),
                               ),
@@ -205,10 +179,7 @@ class _ProfileState extends State<Profile> {
 
                     const Text(
                       "Tap image to upload",
-                      style: TextStyle(
-                        color: Colors.grey,
-                        fontSize: 12,
-                      ),
+                      style: TextStyle(color: Colors.grey, fontSize: 12),
                     ),
 
                     const SizedBox(height: 25),
@@ -216,7 +187,6 @@ class _ProfileState extends State<Profile> {
                     // ==================================================
                     // NAME
                     // ==================================================
-
                     _profileTextField(
                       controller: nameController,
                       label: "Name",
@@ -229,14 +199,12 @@ class _ProfileState extends State<Profile> {
                     // ==================================================
                     // EMAIL
                     // ==================================================
-
                     _profileTextField(
                       controller: emailController,
                       label: "Email",
                       hint: "Enter your email",
                       icon: Icons.email_outlined,
-                      keyboardType:
-                      TextInputType.emailAddress,
+                      keyboardType: TextInputType.emailAddress,
                     ),
 
                     const SizedBox(height: 15),
@@ -244,14 +212,12 @@ class _ProfileState extends State<Profile> {
                     // ==================================================
                     // PHONE
                     // ==================================================
-
                     _profileTextField(
                       controller: phoneController,
                       label: "Phone Number",
                       hint: "Enter phone number",
                       icon: Icons.phone_outlined,
-                      keyboardType:
-                      TextInputType.phone,
+                      keyboardType: TextInputType.phone,
                     ),
 
                     const SizedBox(height: 15),
@@ -259,14 +225,12 @@ class _ProfileState extends State<Profile> {
                     // ==================================================
                     // HEIGHT
                     // ==================================================
-
                     _profileTextField(
                       controller: heightController,
                       label: "Height",
                       hint: "Enter height in cm",
                       icon: Icons.height,
-                      keyboardType:
-                      TextInputType.number,
+                      keyboardType: TextInputType.number,
                     ),
 
                     const SizedBox(height: 15),
@@ -274,15 +238,12 @@ class _ProfileState extends State<Profile> {
                     // ==================================================
                     // WEIGHT
                     // ==================================================
-
                     _profileTextField(
                       controller: weightController,
                       label: "Weight",
                       hint: "Enter weight in kg",
-                      icon:
-                      Icons.monitor_weight_outlined,
-                      keyboardType:
-                      TextInputType.number,
+                      icon: Icons.monitor_weight_outlined,
+                      keyboardType: TextInputType.number,
                     ),
 
                     const SizedBox(height: 15),
@@ -290,12 +251,10 @@ class _ProfileState extends State<Profile> {
                     // ==================================================
                     // MESSAGE
                     // ==================================================
-
                     _profileTextField(
                       controller: messageController,
                       label: "Message",
-                      hint:
-                      "Write something about yourself",
+                      hint: "Write something about yourself",
                       icon: Icons.message_outlined,
                       maxLines: 3,
                     ),
@@ -305,26 +264,17 @@ class _ProfileState extends State<Profile> {
                     // ==================================================
                     // CREATE PROFILE BUTTON
                     // ==================================================
-
                     SizedBox(
                       width: double.infinity,
 
                       child: ElevatedButton(
-
                         onPressed: () {
-
                           // NAME VALIDATION
 
-                          if (nameController.text
-                              .trim()
-                              .isEmpty) {
-
-                            ScaffoldMessenger.of(context)
-                                .showSnackBar(
+                          if (nameController.text.trim().isEmpty) {
+                            ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
-                                content: Text(
-                                  "Please enter your name",
-                                ),
+                                content: Text("Please enter your name"),
                               ),
                             );
 
@@ -333,16 +283,10 @@ class _ProfileState extends State<Profile> {
 
                           // HEIGHT VALIDATION
 
-                          if (heightController.text
-                              .trim()
-                              .isEmpty) {
-
-                            ScaffoldMessenger.of(context)
-                                .showSnackBar(
+                          if (heightController.text.trim().isEmpty) {
+                            ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
-                                content: Text(
-                                  "Please enter your height",
-                                ),
+                                content: Text("Please enter your height"),
                               ),
                             );
 
@@ -351,16 +295,10 @@ class _ProfileState extends State<Profile> {
 
                           // WEIGHT VALIDATION
 
-                          if (weightController.text
-                              .trim()
-                              .isEmpty) {
-
-                            ScaffoldMessenger.of(context)
-                                .showSnackBar(
+                          if (weightController.text.trim().isEmpty) {
+                            ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
-                                content: Text(
-                                  "Please enter your weight",
-                                ),
+                                content: Text("Please enter your weight"),
                               ),
                             );
 
@@ -370,33 +308,19 @@ class _ProfileState extends State<Profile> {
                           // SAVE PROFILE
 
                           setState(() {
+                            profileName = nameController.text.trim();
 
-                            profileName =
-                                nameController.text
-                                    .trim();
+                            profileEmail = emailController.text.trim();
 
-                            profileEmail =
-                                emailController.text
-                                    .trim();
+                            profilePhone = phoneController.text.trim();
 
-                            profilePhone =
-                                phoneController.text
-                                    .trim();
+                            profileHeight = heightController.text.trim();
 
-                            profileHeight =
-                                heightController.text
-                                    .trim();
+                            profileWeight = weightController.text.trim();
 
-                            profileWeight =
-                                weightController.text
-                                    .trim();
+                            profileMessage = messageController.text.trim();
 
-                            profileMessage =
-                                messageController.text
-                                    .trim();
-
-                            selectedProfileImage =
-                                newProfileImage;
+                            selectedProfileImage = newProfileImage;
                           });
 
                           // CLOSE FORM
@@ -405,33 +329,22 @@ class _ProfileState extends State<Profile> {
 
                           // SUCCESS MESSAGE
 
-                          ScaffoldMessenger.of(this.context)
-                              .showSnackBar(
+                          ScaffoldMessenger.of(this.context).showSnackBar(
                             const SnackBar(
-                              content: Text(
-                                "Profile created successfully!",
-                              ),
+                              content: Text("Profile created successfully!"),
                             ),
                           );
                         },
 
                         style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.lightGreen,
 
-                          backgroundColor:
-                          Colors.lightGreen,
+                          foregroundColor: Colors.black,
 
-                          foregroundColor:
-                          Colors.black,
+                          padding: const EdgeInsets.symmetric(vertical: 15),
 
-                          padding:
-                          const EdgeInsets.symmetric(
-                            vertical: 15,
-                          ),
-
-                          shape:
-                          RoundedRectangleBorder(
-                            borderRadius:
-                            BorderRadius.circular(25),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(25),
                           ),
                         ),
 
@@ -464,12 +377,10 @@ class _ProfileState extends State<Profile> {
     required String hint,
     required IconData icon,
 
-    TextInputType keyboardType =
-        TextInputType.text,
+    TextInputType keyboardType = TextInputType.text,
 
     int maxLines = 1,
   }) {
-
     return TextField(
       controller: controller,
 
@@ -477,51 +388,33 @@ class _ProfileState extends State<Profile> {
 
       maxLines: maxLines,
 
-      style: const TextStyle(
-        color: Colors.white,
-      ),
+      style: const TextStyle(color: Colors.white),
 
       decoration: InputDecoration(
-
         labelText: label,
 
         hintText: hint,
 
-        labelStyle: const TextStyle(
-          color: Colors.lightGreen,
-        ),
+        labelStyle: const TextStyle(color: Colors.lightGreen),
 
-        hintStyle: const TextStyle(
-          color: Colors.grey,
-        ),
+        hintStyle: const TextStyle(color: Colors.grey),
 
-        prefixIcon: Icon(
-          icon,
-          color: Colors.lightGreen,
-        ),
+        prefixIcon: Icon(icon, color: Colors.lightGreen),
 
         filled: true,
 
-        fillColor:
-        const Color(0xFF2B2B2B),
+        fillColor: const Color(0xFF2B2B2B),
 
         border: OutlineInputBorder(
-          borderRadius:
-          BorderRadius.circular(17),
+          borderRadius: BorderRadius.circular(17),
 
           borderSide: BorderSide.none,
         ),
 
-        focusedBorder:
-        OutlineInputBorder(
-          borderRadius:
-          BorderRadius.circular(17),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(17),
 
-          borderSide:
-          const BorderSide(
-            color: Colors.lightGreen,
-            width: 2,
-          ),
+          borderSide: const BorderSide(color: Colors.lightGreen, width: 2),
         ),
       ),
     );
@@ -532,7 +425,6 @@ class _ProfileState extends State<Profile> {
   // ============================================================
 
   Widget buildProfileImage() {
-
     return Container(
       width: 105,
       height: 105,
@@ -540,25 +432,13 @@ class _ProfileState extends State<Profile> {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
 
-        border: Border.all(
-          color: Colors.lightGreen,
-          width: 3,
-        ),
+        border: Border.all(color: Colors.lightGreen, width: 3),
       ),
 
       child: ClipOval(
-
         child: selectedProfileImage != null
-
-            ? Image.file(
-          selectedProfileImage!,
-          fit: BoxFit.cover,
-        )
-
-            : Image.asset(
-          "assets/images/umerpic.jpeg",
-          fit: BoxFit.cover,
-        ),
+            ? Image.file(selectedProfileImage!, fit: BoxFit.cover)
+            : Image.asset("assets/images/Umerpic.jpeg", fit: BoxFit.cover),
       ),
     );
   }
@@ -569,29 +449,19 @@ class _ProfileState extends State<Profile> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
-
-      backgroundColor:
-      const Color(0xFF002300),
+      backgroundColor: const Color(0xFF002300),
 
       // ==========================================================
       // APP BAR
       // ==========================================================
-
       appBar: AppBar(
-
-        backgroundColor:
-        const Color(0xFF002300),
+        backgroundColor: const Color(0xFF002300),
 
         elevation: 0,
 
         leading: IconButton(
-
-          icon: const Icon(
-            Icons.arrow_back,
-            color: Colors.grey,
-          ),
+          icon: const Icon(Icons.arrow_back, color: Colors.grey),
 
           onPressed: () {
             Navigator.pop(context);
@@ -601,147 +471,75 @@ class _ProfileState extends State<Profile> {
         title: const Text(
           "Profile",
 
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
 
         centerTitle: true,
 
         actions: [
-
           PopupMenuButton<String>(
-
-            icon: const Icon(
-              Icons.more_vert,
-              color: Colors.white,
-            ),
+            icon: const Icon(Icons.more_vert, color: Colors.white),
 
             onSelected: (value) {
-
               if (value == 'settings') {
-
                 // Settings
-
               } else if (value == 'logout') {
-
                 // Logout
               }
             },
 
             itemBuilder: (context) => const [
+              PopupMenuItem(value: 'settings', child: Text("Settings")),
 
-              PopupMenuItem(
-                value: 'settings',
-                child: Text("Settings"),
-              ),
-
-              PopupMenuItem(
-                value: 'logout',
-                child: Text("Logout"),
-              ),
+              PopupMenuItem(value: 'logout', child: Text("Logout")),
             ],
           ),
         ],
       ),
 
-      // ==========================================================
       // BODY
-      // ==========================================================
-
       body: SingleChildScrollView(
-
         child: Padding(
-
-          padding:
-          const EdgeInsets.all(16),
-
+          padding: const EdgeInsets.all(16),
           child: Column(
-
             children: [
-
-              // ====================================================
               // PROFILE HEADER
-              // ====================================================
-
               Container(
-
                 width: double.infinity,
-
-                padding:
-                const EdgeInsets.all(20),
-
-                decoration:
-                BoxDecoration(
-
-                  color:
-                  const Color(0xFF001500),
-
-                  borderRadius:
-                  BorderRadius.circular(25),
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF001500),
+                  borderRadius: BorderRadius.circular(25),
                 ),
 
                 child: Column(
-
                   children: [
-
                     // PROFILE IMAGE
-
                     Stack(
-
                       children: [
-
                         buildProfileImage(),
-
-                        // EDIT IMAGE BUTTON
-
                         Positioned(
-
                           bottom: 0,
                           right: 0,
+                          child: GestureDetector(
+                            onTap: pickProfileImage,
 
-                          child:
-                          GestureDetector(
-
-                            onTap:
-                            pickProfileImage,
-
-                            child:
-                            Container(
-
+                            child: Container(
                               width: 34,
                               height: 34,
 
-                              decoration:
-                              BoxDecoration(
-
-                                color:
-                                Colors.lightGreen,
-
-                                shape:
-                                BoxShape.circle,
-
-                                border:
-                                Border.all(
-
-                                  color:
-                                  const Color(
-                                    0xFF001500,
-                                  ),
-
+                              decoration: BoxDecoration(
+                                color: Colors.lightGreen,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: const Color(0xFF001500),
                                   width: 3,
                                 ),
                               ),
 
-                              child:
-                              const Icon(
-
+                              child: const Icon(
                                 Icons.edit,
-
-                                color:
-                                Colors.black,
-
+                                color: Colors.black,
                                 size: 17,
                               ),
                             ),
@@ -753,96 +551,56 @@ class _ProfileState extends State<Profile> {
                     const SizedBox(height: 15),
 
                     // NAME
-
                     Text(
-
                       profileName,
 
-                      style:
-                      const TextStyle(
-
-                        color:
-                        Colors.white,
+                      style: const TextStyle(
+                        color: Colors.white,
 
                         fontSize: 24,
 
-                        fontWeight:
-                        FontWeight.bold,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
 
                     const SizedBox(height: 5),
 
                     // MESSAGE
-
                     Text(
-
                       profileMessage.isEmpty
                           ? "Fitness Enthusiast"
                           : profileMessage,
 
-                      textAlign:
-                      TextAlign.center,
+                      textAlign: TextAlign.center,
 
-                      style:
-                      const TextStyle(
-
-                        color:
-                        Colors.grey,
-
-                        fontSize: 14,
-                      ),
+                      style: const TextStyle(color: Colors.grey, fontSize: 14),
                     ),
 
                     const SizedBox(height: 20),
 
                     // CREATE NEW PROFILE
-
                     SizedBox(
-
                       width: double.infinity,
 
-                      child:
-                      ElevatedButton(
+                      child: ElevatedButton(
+                        onPressed: showCreateProfile,
 
-                        onPressed:
-                        showCreateProfile,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.lightGreen,
 
-                        style:
-                        ElevatedButton.styleFrom(
+                          foregroundColor: Colors.black,
 
-                          backgroundColor:
-                          Colors.lightGreen,
+                          padding: const EdgeInsets.symmetric(vertical: 13),
 
-                          foregroundColor:
-                          Colors.black,
-
-                          padding:
-                          const EdgeInsets.symmetric(
-                            vertical: 13,
-                          ),
-
-                          shape:
-                          RoundedRectangleBorder(
-
-                            borderRadius:
-                            BorderRadius.circular(
-                              25,
-                            ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(25),
                           ),
                         ),
 
-                        child:
-                        const Text(
-
+                        child: const Text(
                           "Create New Profile",
 
-                          style:
-                          TextStyle(
-
-                            fontWeight:
-                            FontWeight.bold,
-                          ),
+                          style: TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ),
                     ),
@@ -852,29 +610,19 @@ class _ProfileState extends State<Profile> {
 
               const SizedBox(height: 25),
 
-              // ====================================================
               // FITNESS STATISTICS
-              // ====================================================
-
               const Align(
-
-                alignment:
-                Alignment.centerLeft,
+                alignment: Alignment.centerLeft,
 
                 child: Text(
-
                   "Fitness Statistics",
 
-                  style:
-                  TextStyle(
-
-                    color:
-                    Colors.white,
+                  style: TextStyle(
+                    color: Colors.white,
 
                     fontSize: 20,
 
-                    fontWeight:
-                    FontWeight.bold,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
@@ -882,40 +630,24 @@ class _ProfileState extends State<Profile> {
               const SizedBox(height: 15),
 
               Row(
-
                 children: [
-
                   Expanded(
+                    child: _statCard(
+                      icon: Icons.fitness_center,
 
-                    child:
-                    _statCard(
+                      value: "24",
 
-                      icon:
-                      Icons.fitness_center,
-
-                      value:
-                      "24",
-
-                      title:
-                      "Workouts",
+                      title: "Workouts",
                     ),
                   ),
 
                   const SizedBox(width: 12),
 
                   Expanded(
-
-                    child:
-                    _statCard(
-
-                      icon:
-                      Icons.local_fire_department,
-
-                      value:
-                      "8.4K",
-
-                      title:
-                      "Calories",
+                    child: _statCard(
+                      icon: Icons.local_fire_department,
+                      value: "8.4K",
+                      title: "Calories",
                     ),
                   ),
                 ],
@@ -924,40 +656,22 @@ class _ProfileState extends State<Profile> {
               const SizedBox(height: 12),
 
               Row(
-
                 children: [
-
                   Expanded(
-
-                    child:
-                    _statCard(
-
-                      icon:
-                      Icons.timer,
-
-                      value:
-                      "18h",
-
-                      title:
-                      "Workout Time",
+                    child: _statCard(
+                      icon: Icons.timer,
+                      value: "18h",
+                      title: "Workout Time",
                     ),
                   ),
 
                   const SizedBox(width: 12),
 
                   Expanded(
-
-                    child:
-                    _statCard(
-
-                      icon:
-                      Icons.trending_up,
-
-                      value:
-                      "12",
-
-                      title:
-                      "Day Streak",
+                    child: _statCard(
+                      icon: Icons.trending_up,
+                      value: "12",
+                      title: "Day Streak",
                     ),
                   ),
                 ],
@@ -965,29 +679,15 @@ class _ProfileState extends State<Profile> {
 
               const SizedBox(height: 25),
 
-              // ====================================================
               // PERSONAL INFORMATION
-              // ====================================================
-
               const Align(
-
-                alignment:
-                Alignment.centerLeft,
-
+                alignment: Alignment.centerLeft,
                 child: Text(
-
                   "Personal Information",
-
-                  style:
-                  TextStyle(
-
-                    color:
-                    Colors.white,
-
+                  style: TextStyle(
+                    color: Colors.white,
                     fontSize: 20,
-
-                    fontWeight:
-                    FontWeight.bold,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
@@ -995,69 +695,41 @@ class _ProfileState extends State<Profile> {
               const SizedBox(height: 15),
 
               // NAME
-
               _infoTile(
+                icon: Icons.person_outline,
+                title: "Full Name",
 
-                icon:
-                Icons.person_outline,
-
-                title:
-                "Full Name",
-
-                value:
-                profileName,
+                value: profileName,
               ),
 
               const SizedBox(height: 10),
 
               // EMAIL
-
               _infoTile(
+                icon: Icons.email_outlined,
+                title: "Email",
 
-                icon:
-                Icons.email_outlined,
-
-                title:
-                "Email",
-
-                value:
-                profileEmail.isEmpty
-                    ? "Not added"
-                    : profileEmail,
+                value: profileEmail.isEmpty ? "Not added" : profileEmail,
               ),
 
               const SizedBox(height: 10),
 
               // PHONE
-
               _infoTile(
+                icon: Icons.phone_outlined,
+                title: "Phone Number",
 
-                icon:
-                Icons.phone_outlined,
-
-                title:
-                "Phone Number",
-
-                value:
-                profilePhone.isEmpty
-                    ? "Not added"
-                    : profilePhone,
+                value: profilePhone.isEmpty ? "Not added" : profilePhone,
               ),
 
               const SizedBox(height: 10),
 
               // HEIGHT
-
               _infoTile(
+                icon: Icons.height,
+                title: "Height",
 
-                icon:
-                Icons.height,
-
-                title:
-                "Height",
-
-                value:
-                profileHeight.isEmpty
+                value: profileHeight.isEmpty
                     ? "Not added"
                     : "$profileHeight cm",
               ),
@@ -1065,46 +737,27 @@ class _ProfileState extends State<Profile> {
               const SizedBox(height: 10),
 
               // WEIGHT
-
               _infoTile(
+                icon: Icons.monitor_weight_outlined,
+                title: "Weight",
 
-                icon:
-                Icons.monitor_weight_outlined,
-
-                title:
-                "Weight",
-
-                value:
-                profileWeight.isEmpty
+                value: profileWeight.isEmpty
                     ? "Not added"
                     : "$profileWeight kg",
               ),
 
               const SizedBox(height: 25),
 
-              // ====================================================
               // FITNESS GOAL
-              // ====================================================
-
               const Align(
-
-                alignment:
-                Alignment.centerLeft,
+                alignment: Alignment.centerLeft,
 
                 child: Text(
-
                   "Fitness Goal",
-
-                  style:
-                  TextStyle(
-
-                    color:
-                    Colors.white,
-
+                  style: TextStyle(
+                    color: Colors.white,
                     fontSize: 20,
-
-                    fontWeight:
-                    FontWeight.bold,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
@@ -1112,50 +765,28 @@ class _ProfileState extends State<Profile> {
               const SizedBox(height: 15),
 
               Container(
-
                 width: double.infinity,
+                padding: const EdgeInsets.all(18),
 
-                padding:
-                const EdgeInsets.all(18),
-
-                decoration:
-                BoxDecoration(
-
-                  color:
-                  const Color(0xFF2B2B2B),
-
-                  borderRadius:
-                  BorderRadius.circular(20),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF2B2B2B),
+                  borderRadius: BorderRadius.circular(20),
                 ),
 
                 child: Row(
-
                   children: [
-
                     Container(
-
                       width: 55,
                       height: 55,
 
-                      decoration:
-                      BoxDecoration(
-
-                        color:
-                        Colors.green
-                            .withOpacity(0.15),
-
-                        borderRadius:
-                        BorderRadius.circular(16),
+                      decoration: BoxDecoration(
+                        color: Colors.green.withOpacity(0.15),
+                        borderRadius: BorderRadius.circular(16),
                       ),
 
-                      child:
-                      const Icon(
-
+                      child: const Icon(
                         Icons.track_changes,
-
-                        color:
-                        Colors.lightGreen,
-
+                        color: Colors.lightGreen,
                         size: 30,
                       ),
                     ),
@@ -1163,56 +794,33 @@ class _ProfileState extends State<Profile> {
                     const SizedBox(width: 15),
 
                     const Expanded(
-
                       child: Column(
-
-                        crossAxisAlignment:
-                        CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
 
                         children: [
-
                           Text(
-
                             "Build Muscle",
-
-                            style:
-                            TextStyle(
-
-                              color:
-                              Colors.white,
-
+                            style: TextStyle(
+                              color: Colors.white,
                               fontSize: 16,
-
-                              fontWeight:
-                              FontWeight.bold,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
 
                           SizedBox(height: 5),
 
                           Text(
-
                             "Focus on strength and muscle growth",
-
-                            style:
-                            TextStyle(
-
-                              color:
-                              Colors.grey,
-
-                              fontSize: 12,
-                            ),
+                            style: TextStyle(color: Colors.grey, fontSize: 12),
                           ),
                         ],
                       ),
                     ),
 
                     const Icon(
-
                       Icons.arrow_forward_ios,
 
-                      color:
-                      Colors.grey,
+                      color: Colors.grey,
 
                       size: 16,
                     ),
@@ -1226,182 +834,90 @@ class _ProfileState extends State<Profile> {
         ),
       ),
 
-      // ==========================================================
       // BOTTOM APP BAR
-      // ==========================================================
-
-      bottomNavigationBar:
-      BottomAppBar(
-
-        color:
-        const Color(0xFF373737),
-
-        shape:
-        const CircularNotchedRectangle(),
-
-        notchMargin:
-        8,
-
-        child:
-        SizedBox(
-
+      bottomNavigationBar: BottomAppBar(
+        color: const Color(0xFF373737),
+        shape: const CircularNotchedRectangle(),
+        notchMargin: 8,
+        child: SizedBox(
           height: 70,
 
-          child:
-          Row(
-
-            mainAxisAlignment:
-            MainAxisAlignment.spaceAround,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
 
             children: [
-
-              // ==================================================
               // HOME
-              // ==================================================
-
               GestureDetector(
-
                 onTap: () {
-
-                  Navigator.pushNamed(
-                    context,
-                    AppRoutes.home,
-                  );
+                  Navigator.pushNamed(context, AppRoutes.home);
                 },
 
-                child:
-                Column(
-
-                  mainAxisAlignment:
-                  MainAxisAlignment.center,
-
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: const [
-
-                    Icon(
-                      Icons.home,
-                      color: Colors.white,
-                    ),
+                    Icon(Icons.home, color: Colors.white),
 
                     Text(
                       "Home",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                      ),
+                      style: TextStyle(color: Colors.white, fontSize: 12),
                     ),
                   ],
                 ),
               ),
 
-              // ==================================================
               // WORKOUT
-              // ==================================================
-
               GestureDetector(
-
                 onTap: () {
-
-                  Navigator.pushNamed(
-                    context,
-                    AppRoutes.workout,
-                  );
+                  Navigator.pushNamed(context, AppRoutes.workout);
                 },
 
-                child:
-                Column(
-
-                  mainAxisAlignment:
-                  MainAxisAlignment.center,
-
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: const [
-
-                    Icon(
-                      Icons.fitness_center,
-                      color: Colors.white,
-                    ),
+                    Icon(Icons.fitness_center, color: Colors.white),
 
                     Text(
                       "Workout",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                      ),
+                      style: TextStyle(color: Colors.white, fontSize: 12),
                     ),
                   ],
                 ),
               ),
 
               // CENTER SPACE
+              const SizedBox(width: 60),
 
-              const SizedBox(
-                width: 60,
-              ),
-
-              // ==================================================
               // MEAL
-              // ==================================================
-
               GestureDetector(
-
                 onTap: () {
-
-                  Navigator.pushNamed(
-                    context,
-                    AppRoutes.meal,
-                  );
+                  Navigator.pushNamed(context, AppRoutes.meal);
                 },
 
-                child:
-                Column(
-
-                  mainAxisAlignment:
-                  MainAxisAlignment.center,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
 
                   children: const [
-
-                    Icon(
-                      Icons.restaurant,
-                      color: Colors.white,
-                    ),
+                    Icon(Icons.restaurant, color: Colors.white),
 
                     Text(
                       "Meal",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                      ),
+                      style: TextStyle(color: Colors.white, fontSize: 12),
                     ),
                   ],
                 ),
               ),
 
-              // ==================================================
               // PROFILE
-              // ==================================================
-
               GestureDetector(
-
                 onTap: () {},
-
-                child:
-                Column(
-
-                  mainAxisAlignment:
-                  MainAxisAlignment.center,
-
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: const [
-
-                    Icon(
-                      Icons.person,
-                      color: Colors.green,
-                    ),
+                    Icon(Icons.person, color: Colors.green),
 
                     Text(
                       "Profile",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                      ),
+                      style: TextStyle(color: Colors.white, fontSize: 12),
                     ),
                   ],
                 ),
@@ -1411,243 +927,111 @@ class _ProfileState extends State<Profile> {
         ),
       ),
 
-      // ==========================================================
       // CENTER CHART BUTTON
-      // ==========================================================
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.pushNamed(
+            context,
+            AppRoutes.graph,
+          );
+        },
+        backgroundColor: Colors.lightGreen,
+        elevation: 5,
 
-      floatingActionButton:
-      FloatingActionButton(
-
-        onPressed: () {},
-
-        backgroundColor:
-        Colors.lightGreen,
-
-        elevation:
-        5,
-
-        shape:
-        RoundedRectangleBorder(
-
-          borderRadius:
-          BorderRadius.circular(30),
-        ),
-
-        child:
-        const Icon(
-
-          Icons.bar_chart,
-
-          color:
-          Colors.white,
-
-          size:
-          38,
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+        child: const Icon(Icons.bar_chart, color: Colors.white, size: 38),
       ),
-
-      floatingActionButtonLocation:
-      FloatingActionButtonLocation.centerDocked,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
     );
   }
 
-  // ============================================================
   // STAT CARD
-  // ============================================================
 
   Widget _statCard({
-
     required IconData icon,
-
     required String value,
-
     required String title,
   }) {
-
     return Container(
-
       height: 125,
+      padding: const EdgeInsets.all(15),
 
-      padding:
-      const EdgeInsets.all(15),
-
-      decoration:
-      BoxDecoration(
-
-        color:
-        const Color(0xFF2B2B2B),
-
-        borderRadius:
-        BorderRadius.circular(20),
+      decoration: BoxDecoration(
+        color: const Color(0xFF2B2B2B),
+        borderRadius: BorderRadius.circular(20),
       ),
 
-      child:
-      Column(
-
-        crossAxisAlignment:
-        CrossAxisAlignment.start,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
 
         children: [
-
-          Icon(
-
-            icon,
-
-            color:
-            Colors.lightGreen,
-
-            size:
-            28,
-          ),
+          Icon(icon, color: Colors.lightGreen, size: 28),
 
           const Spacer(),
 
           Text(
-
             value,
-
-            style:
-            const TextStyle(
-
-              color:
-              Colors.white,
-
-              fontSize:
-              22,
-
-              fontWeight:
-              FontWeight.bold,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
             ),
           ),
 
           const SizedBox(height: 3),
 
-          Text(
-
-            title,
-
-            style:
-            const TextStyle(
-
-              color:
-              Colors.grey,
-
-              fontSize:
-              12,
-            ),
-          ),
+          Text(title, style: const TextStyle(color: Colors.grey, fontSize: 12)),
         ],
       ),
     );
   }
 
-  // ============================================================
   // INFORMATION TILE
-  // ============================================================
 
   Widget _infoTile({
-
     required IconData icon,
-
     required String title,
-
     required String value,
   }) {
-
     return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(15),
 
-      width:
-      double.infinity,
-
-      padding:
-      const EdgeInsets.all(15),
-
-      decoration:
-      BoxDecoration(
-
-        color:
-        const Color(0xFF2B2B2B),
-
-        borderRadius:
-        BorderRadius.circular(17),
+      decoration: BoxDecoration(
+        color: const Color(0xFF2B2B2B),
+        borderRadius: BorderRadius.circular(17),
       ),
 
-      child:
-      Row(
-
+      child: Row(
         children: [
-
-          Icon(
-
-            icon,
-
-            color:
-            Colors.lightGreen,
-
-            size:
-            25,
-          ),
+          Icon(icon, color: Colors.lightGreen, size: 25),
 
           const SizedBox(width: 15),
 
           Expanded(
-
-            child:
-            Column(
-
-              crossAxisAlignment:
-              CrossAxisAlignment.start,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
 
               children: [
-
                 Text(
-
                   title,
-
-                  style:
-                  const TextStyle(
-
-                    color:
-                    Colors.grey,
-
-                    fontSize:
-                    11,
-                  ),
+                  style: const TextStyle(color: Colors.grey, fontSize: 11),
                 ),
 
                 const SizedBox(height: 3),
 
                 Text(
-
                   value,
-
-                  style:
-                  const TextStyle(
-
-                    color:
-                    Colors.white,
-
-                    fontSize:
-                    14,
-
-                    fontWeight:
-                    FontWeight.w500,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ],
             ),
           ),
-
-          const Icon(
-
-            Icons.arrow_forward_ios,
-
-            color:
-            Colors.grey,
-
-            size:
-            14,
-          ),
+          const Icon(Icons.arrow_forward_ios, color: Colors.grey, size: 14),
         ],
       ),
     );

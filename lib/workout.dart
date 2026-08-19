@@ -555,8 +555,12 @@ class Workout extends StatelessWidget {
 
       floatingActionButton:
       FloatingActionButton(
-
-        onPressed: () {},
+        onPressed: () {
+          Navigator.pushNamed(
+            context,
+            AppRoutes.graph,
+          );
+        },
 
         backgroundColor:
         Colors.lightGreen,

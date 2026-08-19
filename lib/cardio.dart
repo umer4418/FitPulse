@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app_routes.dart';
+import 'home.dart';
 
 class CardioPage extends StatelessWidget {
   const CardioPage({super.key});
@@ -7,7 +8,7 @@ class CardioPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F7F9),
+      backgroundColor:const Color(0xFFF6F7F9),
 
       appBar: AppBar(
         backgroundColor: const Color(0xFFF6F7F9),
