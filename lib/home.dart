@@ -26,7 +26,7 @@ class Home extends StatelessWidget {
         ),
 
         title: const Text(
-          "Search for Meal",
+          "FitPulse",
           style: TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,

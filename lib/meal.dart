@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'app_routes.dart';
 
 class Meal extends StatelessWidget {
   const Meal({super.key});
@@ -8,9 +9,9 @@ class Meal extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFF002300),
 
-      // =====================================================
+
       // APP BAR
-      // =====================================================
+
       appBar: AppBar(
         backgroundColor: const Color(0xFF002300),
         elevation: 0,
@@ -62,9 +63,8 @@ class Meal extends StatelessWidget {
         ],
       ),
 
-      // =====================================================
       // BODY
-      // =====================================================
+
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -73,9 +73,7 @@ class Meal extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
 
-              // =================================================
               // HEADING
-              // =================================================
 
               const Text(
                 "Today's Meals",
@@ -98,9 +96,7 @@ class Meal extends StatelessWidget {
 
               const SizedBox(height: 20),
 
-              // =================================================
               // CALORIES CARD
-              // =================================================
 
               Container(
                 width: double.infinity,
@@ -213,9 +209,7 @@ class Meal extends StatelessWidget {
 
               const SizedBox(height: 25),
 
-              // =================================================
               // MEAL CATEGORIES
-              // =================================================
 
               const Text(
                 "Meal Categories",
@@ -258,9 +252,7 @@ class Meal extends StatelessWidget {
 
               const SizedBox(height: 25),
 
-              // =================================================
               // BREAKFAST
-              // =================================================
 
               const Text(
                 "Breakfast",
@@ -284,9 +276,7 @@ class Meal extends StatelessWidget {
 
               const SizedBox(height: 15),
 
-              // =================================================
               // LUNCH
-              // =================================================
 
               const Text(
                 "Lunch",
@@ -310,9 +300,7 @@ class Meal extends StatelessWidget {
 
               const SizedBox(height: 15),
 
-              // =================================================
               // DINNER
-              // =================================================
 
               const Text(
                 "Dinner",
@@ -336,10 +324,7 @@ class Meal extends StatelessWidget {
 
               const SizedBox(height: 25),
 
-              // =================================================
               // NUTRITION SUMMARY
-              // =================================================
-
               const Text(
                 "Nutrition Summary",
                 style: TextStyle(
@@ -405,9 +390,8 @@ class Meal extends StatelessWidget {
         ),
       ),
 
-      // =====================================================
       // BOTTOM APP BAR
-      // =====================================================
+
       bottomNavigationBar: BottomAppBar(
         color: const Color(0xFF373737),
         shape: const CircularNotchedRectangle(),
@@ -457,7 +441,7 @@ class Meal extends StatelessWidget {
                 onTap: () {
                   Navigator.pushNamed(
                     context,
-                    '/workout',
+                    AppRoutes.workout,
                   );
                 },
 
@@ -517,7 +501,10 @@ class Meal extends StatelessWidget {
               // PROFILE
               GestureDetector(
                 onTap: () {
-                  // Profile action
+                  Navigator.pushNamed(
+                    context,
+                    AppRoutes.profile,
+                  );
                 },
 
                 child: Column(
@@ -545,9 +532,7 @@ class Meal extends StatelessWidget {
         ),
       ),
 
-      // =====================================================
       // CENTER CHART BUTTON
-      // =====================================================
 
       floatingActionButton: FloatingActionButton(
         onPressed: () {
@@ -573,9 +558,7 @@ class Meal extends StatelessWidget {
     );
   }
 
-  // =========================================================
   // CATEGORY CARD
-  // =========================================================
 
   Widget _categoryCard({
     required IconData icon,
@@ -619,9 +602,7 @@ class Meal extends StatelessWidget {
     );
   }
 
-  // =========================================================
   // MEAL CARD
-  // =========================================================
 
   Widget _mealCard({
     required IconData icon,
@@ -747,9 +728,7 @@ class Meal extends StatelessWidget {
     );
   }
 
-  // =========================================================
   // NUTRITION CARD
-  // =========================================================
 
   Widget _nutritionCard({
     required IconData icon,

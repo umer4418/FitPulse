@@ -9,13 +9,14 @@ class Workout extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFF002300),
 
+      // ==========================================================
       // APP BAR
+      // ==========================================================
 
       appBar: AppBar(
         backgroundColor: const Color(0xFF002300),
         elevation: 0,
 
-        // Back button
         leading: IconButton(
           icon: const Icon(
             Icons.arrow_back,
@@ -26,7 +27,6 @@ class Workout extends StatelessWidget {
           },
         ),
 
-        // Title
         title: const Text(
           "Workout",
           style: TextStyle(
@@ -37,35 +37,38 @@ class Workout extends StatelessWidget {
 
         centerTitle: true,
 
-        // Three dot menu
         actions: [
           PopupMenuButton<String>(
             icon: const Icon(
               Icons.more_vert,
               color: Colors.white,
             ),
+
             onSelected: (value) {
               if (value == 'settings') {
-                // Settings action
+                // Settings
               } else if (value == 'help') {
-                // Help action
+                // Help
               }
             },
-            itemBuilder: (context) => [
-              const PopupMenuItem(
+
+            itemBuilder: (context) => const [
+              PopupMenuItem(
                 value: 'settings',
-                child: Text('Settings'),
+                child: Text("Settings"),
               ),
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'help',
-                child: Text('Help'),
+                child: Text("Help"),
               ),
             ],
           ),
         ],
       ),
 
+      // ==========================================================
       // BODY
+      // ==========================================================
 
       body: SingleChildScrollView(
         child: Padding(
@@ -73,7 +76,13 @@ class Workout extends StatelessWidget {
 
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+
             children: [
+
+              // ====================================================
+              // HEADER
+              // ====================================================
+
               const Text(
                 "Let's Get Moving!",
                 style: TextStyle(
@@ -95,7 +104,9 @@ class Workout extends StatelessWidget {
 
               const SizedBox(height: 20),
 
-              // week goals
+              // ====================================================
+              // WEEKLY GOALS
+              // ====================================================
 
               Container(
                 width: double.infinity,
@@ -111,11 +122,14 @@ class Workout extends StatelessWidget {
                     end: Alignment.bottomRight,
                   ),
 
-                  borderRadius: BorderRadius.circular(22),
+                  borderRadius:
+                  BorderRadius.circular(22),
                 ),
 
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment:
+                  CrossAxisAlignment.start,
+
                   children: [
 
                     Row(
@@ -154,12 +168,16 @@ class Workout extends StatelessWidget {
                     const SizedBox(height: 18),
 
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius:
+                      BorderRadius.circular(10),
 
-                      child: const LinearProgressIndicator(
+                      child:
+                      const LinearProgressIndicator(
                         value: 0.8,
                         minHeight: 9,
-                        backgroundColor: Colors.white24,
+                        backgroundColor:
+                        Colors.white24,
+
                         valueColor:
                         AlwaysStoppedAnimation<Color>(
                           Colors.lightGreenAccent,
@@ -199,7 +217,11 @@ class Workout extends StatelessWidget {
               ),
 
               const SizedBox(height: 25),
-              //workout
+
+              // ====================================================
+              // TODAY'S WORKOUT
+              // ====================================================
+
               const Text(
                 "Today's Workout",
                 style: TextStyle(
@@ -211,7 +233,6 @@ class Workout extends StatelessWidget {
 
               const SizedBox(height: 15),
 
-              // Workout Card
               _workoutCard(
                 icon: Icons.fitness_center,
                 title: "Full Body Strength",
@@ -234,7 +255,9 @@ class Workout extends StatelessWidget {
 
               const SizedBox(height: 25),
 
-              //quick workout
+              // ====================================================
+              // QUICK WORKOUT
+              // ====================================================
 
               const Text(
                 "Quick Workout",
@@ -296,8 +319,10 @@ class Workout extends StatelessWidget {
               ),
 
               const SizedBox(height: 25),
-              // WORKOUT CATEGORIES
 
+              // ====================================================
+              // WORKOUT CATEGORIES
+              // ====================================================
 
               const Text(
                 "Workout Categories",
@@ -310,26 +335,62 @@ class Workout extends StatelessWidget {
 
               const SizedBox(height: 15),
 
+              // ====================================================
+              // STRENGTH TRAINING
+              // ====================================================
+
               _categoryTile(
                 icon: Icons.fitness_center,
                 title: "Strength Training",
-                subtitle: "Build muscle and strength",
+                subtitle:
+                "Build muscle and strength",
+
+                onTap: () {
+                  Navigator.pushNamed(
+                    context,
+                    AppRoutes.strengthTraining,
+                  );
+                },
               ),
 
               const SizedBox(height: 12),
+
+              // ====================================================
+              // CARDIO
+              // ====================================================
 
               _categoryTile(
                 icon: Icons.directions_run,
                 title: "Cardio",
-                subtitle: "Improve heart health",
+                subtitle:
+                "Improve heart health",
+
+                onTap: () {
+                  Navigator.pushNamed(
+                    context,
+                    AppRoutes.cardio,
+                  );
+                },
               ),
 
               const SizedBox(height: 12),
 
+              // ====================================================
+              // YOGA
+              // ====================================================
+
               _categoryTile(
                 icon: Icons.self_improvement,
                 title: "Yoga & Flexibility",
-                subtitle: "Relax and improve flexibility",
+                subtitle:
+                "Relax and improve flexibility",
+
+                onTap: () {
+                  Navigator.pushNamed(
+                    context,
+                    AppRoutes.yoga,
+                  );
+                },
               ),
 
               const SizedBox(height: 20),
@@ -338,7 +399,10 @@ class Workout extends StatelessWidget {
         ),
       ),
 
-      // BottomAppBar
+      // ==========================================================
+      // BOTTOM APP BAR
+      // ==========================================================
+
       bottomNavigationBar: BottomAppBar(
         color: const Color(0xFF373737),
         shape: const CircularNotchedRectangle(),
@@ -354,6 +418,7 @@ class Workout extends StatelessWidget {
             children: [
 
               // HOME
+
               GestureDetector(
                 onTap: () {
                   Navigator.pop(context);
@@ -382,9 +447,10 @@ class Workout extends StatelessWidget {
               ),
 
               // WORKOUT
+
               GestureDetector(
                 onTap: () {
-                  // Already on Workout page
+                  // Already on Workout
                 },
 
                 child: Column(
@@ -410,11 +476,13 @@ class Workout extends StatelessWidget {
               ),
 
               // CENTER SPACE
+
               const SizedBox(
                 width: 60,
               ),
 
               // MEAL
+
               GestureDetector(
                 onTap: () {
                   Navigator.pushNamed(
@@ -446,6 +514,7 @@ class Workout extends StatelessWidget {
               ),
 
               // PROFILE
+
               GestureDetector(
                 onTap: () {
                   Navigator.pushNamed(
@@ -480,19 +549,24 @@ class Workout extends StatelessWidget {
         ),
       ),
 
-            // CENTER CHART BUTTON
+      // ==========================================================
+      // CENTER CHART BUTTON
+      // ==========================================================
 
+      floatingActionButton:
+      FloatingActionButton(
 
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          // Chart button action
-        },
+        onPressed: () {},
 
-        backgroundColor: Colors.lightGreen,
+        backgroundColor:
+        Colors.lightGreen,
+
         elevation: 5,
 
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(30),
+        shape:
+        RoundedRectangleBorder(
+          borderRadius:
+          BorderRadius.circular(30),
         ),
 
         child: const Icon(
@@ -507,7 +581,9 @@ class Workout extends StatelessWidget {
     );
   }
 
-  //cards
+  // ============================================================
+  // WORKOUT CARD
+  // ============================================================
 
   Widget _workoutCard({
     required IconData icon,
@@ -516,13 +592,17 @@ class Workout extends StatelessWidget {
     required String duration,
     required String calories,
   }) {
+
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(15),
+
+      padding:
+      const EdgeInsets.all(15),
 
       decoration: BoxDecoration(
         color: const Color(0xFF001500),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius:
+        BorderRadius.circular(20),
       ),
 
       child: Column(
@@ -531,13 +611,14 @@ class Workout extends StatelessWidget {
           Row(
             children: [
 
-              // Icon
               Container(
                 width: 65,
                 height: 65,
 
                 decoration: BoxDecoration(
-                  color: Colors.green.withOpacity(0.15),
+                  color:
+                  Colors.green.withOpacity(0.15),
+
                   borderRadius:
                   BorderRadius.circular(18),
                 ),
@@ -551,7 +632,6 @@ class Workout extends StatelessWidget {
 
               const SizedBox(width: 15),
 
-              // Title + description
               Expanded(
                 child: Column(
                   crossAxisAlignment:
@@ -564,7 +644,8 @@ class Workout extends StatelessWidget {
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 17,
-                        fontWeight: FontWeight.bold,
+                        fontWeight:
+                        FontWeight.bold,
                       ),
                     ),
 
@@ -628,24 +709,29 @@ class Workout extends StatelessWidget {
               ElevatedButton(
                 onPressed: () {},
 
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.green,
-                  foregroundColor: Colors.white,
+                style:
+                ElevatedButton.styleFrom(
+                  backgroundColor:
+                  Colors.green,
 
-                  padding: const EdgeInsets.symmetric(
+                  foregroundColor:
+                  Colors.white,
+
+                  padding:
+                  const EdgeInsets.symmetric(
                     horizontal: 18,
                     vertical: 8,
                   ),
 
-                  shape: RoundedRectangleBorder(
+                  shape:
+                  RoundedRectangleBorder(
                     borderRadius:
                     BorderRadius.circular(20),
                   ),
                 ),
 
-                child: const Text(
-                  "Start",
-                ),
+                child:
+                const Text("Start"),
               ),
             ],
           ),
@@ -654,19 +740,23 @@ class Workout extends StatelessWidget {
     );
   }
 
-//quick
+  // ============================================================
+  // QUICK WORKOUT
+  // ============================================================
 
   Widget _quickWorkout({
     required IconData icon,
     required String title,
     required String time,
   }) {
+
     return Container(
       height: 115,
 
       decoration: BoxDecoration(
         color: const Color(0xFF2B2B2B),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius:
+        BorderRadius.circular(20),
       ),
 
       child: Column(
@@ -688,7 +778,8 @@ class Workout extends StatelessWidget {
             style: const TextStyle(
               color: Colors.white,
               fontSize: 15,
-              fontWeight: FontWeight.bold,
+              fontWeight:
+              FontWeight.bold,
             ),
           ),
 
@@ -705,79 +796,94 @@ class Workout extends StatelessWidget {
       ),
     );
   }
-//category
+
+  // ============================================================
+  // CATEGORY TILE
+  // ============================================================
 
   Widget _categoryTile({
     required IconData icon,
     required String title,
     required String subtitle,
+    required VoidCallback onTap,
   }) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(15),
 
-      decoration: BoxDecoration(
-        color: const Color(0xFF2B2B2B),
-        borderRadius: BorderRadius.circular(18),
-      ),
+    return GestureDetector(
+      onTap: onTap,
 
-      child: Row(
-        children: [
+      child: Container(
+        width: double.infinity,
 
-          Container(
-            width: 55,
-            height: 55,
+        padding:
+        const EdgeInsets.all(15),
 
-            decoration: BoxDecoration(
-              color: Colors.green.withOpacity(0.15),
-              borderRadius:
-              BorderRadius.circular(15),
+        decoration: BoxDecoration(
+          color: const Color(0xFF2B2B2B),
+          borderRadius:
+          BorderRadius.circular(18),
+        ),
+
+        child: Row(
+          children: [
+
+            Container(
+              width: 55,
+              height: 55,
+
+              decoration: BoxDecoration(
+                color:
+                Colors.green.withOpacity(0.15),
+
+                borderRadius:
+                BorderRadius.circular(15),
+              ),
+
+              child: Icon(
+                icon,
+                color: Colors.lightGreen,
+                size: 28,
+              ),
             ),
 
-            child: Icon(
-              icon,
-              color: Colors.lightGreen,
-              size: 28,
-            ),
-          ),
+            const SizedBox(width: 15),
 
-          const SizedBox(width: 15),
+            Expanded(
+              child: Column(
+                crossAxisAlignment:
+                CrossAxisAlignment.start,
 
-          Expanded(
-            child: Column(
-              crossAxisAlignment:
-              CrossAxisAlignment.start,
+                children: [
 
-              children: [
-
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight:
+                      FontWeight.bold,
+                    ),
                   ),
-                ),
 
-                const SizedBox(height: 5),
+                  const SizedBox(height: 5),
 
-                Text(
-                  subtitle,
-                  style: const TextStyle(
-                    color: Colors.grey,
-                    fontSize: 12,
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      color: Colors.grey,
+                      fontSize: 12,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
 
-          const Icon(
-            Icons.arrow_forward_ios,
-            color: Colors.grey,
-            size: 17,
-          ),
-        ],
+            const Icon(
+              Icons.arrow_forward_ios,
+              color: Colors.grey,
+              size: 17,
+            ),
+          ],
+        ),
       ),
     );
   }
