@@ -9,6 +9,7 @@ import 'workout.dart';
 import 'meal.dart';
 import 'profile.dart';
 import 'strength_training.dart';
+import 'contact_form.dart';
 
 
 class AppRoutes {
@@ -25,6 +26,7 @@ class AppRoutes {
   static const String cardio = '/cardio';
   static const String yoga = '/yoga';
   static const String graph = '/graph';
+  static const String contact_form = '/contact_form';
 
   static Map<String, WidgetBuilder> routes = {
     home: (context) => const Home(),
@@ -36,5 +38,6 @@ class AppRoutes {
     cardio: (context) => const CardioPage(),
     yoga: (context) => const YogaPage(),
     graph: (context) => const GraphPage(),
+    contact_form: (context) => const ContactForm(),
   };
 }

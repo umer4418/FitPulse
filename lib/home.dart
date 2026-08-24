@@ -14,7 +14,6 @@ class Home extends StatelessWidget {
         backgroundColor: const Color(0xFF002300),
         elevation: 0,
 
-        // Back button
         leading: IconButton(
           icon: const Icon(
             Icons.arrow_back,
@@ -35,7 +34,6 @@ class Home extends StatelessWidget {
 
         centerTitle: true,
 
-        // Three dot menu
         actions: [
           PopupMenuButton<String>(
             icon: const Icon(
@@ -78,15 +76,12 @@ class Home extends StatelessWidget {
                   hintStyle: const TextStyle(
                     color: Colors.grey,
                   ),
-
                   prefixIcon: const Icon(
                     Icons.search,
                     color: Colors.grey,
                   ),
-
                   filled: true,
                   fillColor: Colors.black38,
-
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(25),
                     borderSide: const BorderSide(
@@ -105,7 +100,6 @@ class Home extends StatelessWidget {
                 child: Row(
                   children: [
 
-                    // VEGETARIANS
                     GestureDetector(
                       onTap: () {
                         _showCategoryMessage(
@@ -120,7 +114,6 @@ class Home extends StatelessWidget {
                       ),
                     ),
 
-                    // SEAFOODS
                     GestureDetector(
                       onTap: () {
                         _showCategoryMessage(
@@ -135,7 +128,6 @@ class Home extends StatelessWidget {
                       ),
                     ),
 
-                    // HIGH PROTEIN
                     GestureDetector(
                       onTap: () {
                         _showCategoryMessage(
@@ -150,7 +142,6 @@ class Home extends StatelessWidget {
                       ),
                     ),
 
-                    // KETO
                     GestureDetector(
                       onTap: () {
                         _showCategoryMessage(
@@ -165,7 +156,6 @@ class Home extends StatelessWidget {
                       ),
                     ),
 
-                    // LUNCH
                     GestureDetector(
                       onTap: () {
                         _showCategoryMessage(
@@ -210,7 +200,7 @@ class Home extends StatelessWidget {
 
               const SizedBox(height: 15),
 
-              // ---------------- MEAL CARD ----------------
+              // ---------------- FIRST MEAL CARD ----------------
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(12),
@@ -218,12 +208,10 @@ class Home extends StatelessWidget {
                   color: const Color(0xFF001500),
                   borderRadius: BorderRadius.circular(20),
                 ),
-
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
 
-                    // IMAGE + FOLLOW BUTTON
                     Stack(
                       children: [
 
@@ -237,7 +225,6 @@ class Home extends StatelessWidget {
                           ),
                         ),
 
-                        // Follow button
                         Positioned(
                           top: 10,
                           right: 8,
@@ -265,13 +252,11 @@ class Home extends StatelessWidget {
 
                     const SizedBox(width: 15),
 
-                    // RIGHT SIDE
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
 
-                          // TITLE + BOOKMARK
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -299,7 +284,6 @@ class Home extends StatelessWidget {
 
                           const SizedBox(height: 12),
 
-                          // DESCRIPTION
                           const Text(
                             'A fiery mix of shrimp, mussels, squid, '
                                 'and fresh veggies sautéed in Thai chili '
@@ -315,7 +299,6 @@ class Home extends StatelessWidget {
 
                           const SizedBox(height: 15),
 
-                          // REACTIONS + COMMENTS
                           Row(
                             children: [
 
@@ -328,42 +311,33 @@ class Home extends StatelessWidget {
                                   color: Colors.black,
                                   borderRadius: BorderRadius.circular(25),
                                 ),
-
                                 child: const Row(
                                   children: [
 
                                     Text(
                                       '🍤',
-                                      style: TextStyle(
-                                        fontSize: 20,
-                                      ),
+                                      style: TextStyle(fontSize: 20),
                                     ),
 
                                     SizedBox(width: 5),
 
                                     Text(
                                       '🌶️',
-                                      style: TextStyle(
-                                        fontSize: 20,
-                                      ),
+                                      style: TextStyle(fontSize: 20),
                                     ),
 
                                     SizedBox(width: 5),
 
                                     Text(
                                       '🍅',
-                                      style: TextStyle(
-                                        fontSize: 20,
-                                      ),
+                                      style: TextStyle(fontSize: 20),
                                     ),
 
                                     SizedBox(width: 5),
 
                                     Text(
                                       '🥬',
-                                      style: TextStyle(
-                                        fontSize: 20,
-                                      ),
+                                      style: TextStyle(fontSize: 20),
                                     ),
                                   ],
                                 ),
@@ -371,28 +345,26 @@ class Home extends StatelessWidget {
 
                               const Spacer(),
 
-                              Container(
-                                child: Row(
-                                  children: [
+                              const Row(
+                                children: [
 
-                                    const Icon(
-                                      Icons.chat_bubble,
+                                  Icon(
+                                    Icons.chat_bubble,
+                                    color: Colors.white,
+                                    size: 15,
+                                  ),
+
+                                  SizedBox(width: 5),
+
+                                  Text(
+                                    '12',
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.bold,
                                       color: Colors.white,
-                                      size: 15,
                                     ),
-
-                                    const SizedBox(width: 5),
-
-                                    const Text(
-                                      '12',
-                                      style: TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),
@@ -405,7 +377,7 @@ class Home extends StatelessWidget {
 
               const SizedBox(height: 20),
 
-              // NUTRITIONS
+              // ---------------- NUTRITIONS ----------------
               const SizedBox(height: 15),
 
               SingleChildScrollView(
@@ -454,12 +426,10 @@ class Home extends StatelessWidget {
                   color: const Color(0xFF001500),
                   borderRadius: BorderRadius.circular(20),
                 ),
-
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
 
-                    // IMAGE + FOLLOW BUTTON
                     Stack(
                       children: [
 
@@ -473,7 +443,6 @@ class Home extends StatelessWidget {
                           ),
                         ),
 
-                        // Follow button
                         Positioned(
                           top: 10,
                           right: 8,
@@ -501,13 +470,11 @@ class Home extends StatelessWidget {
 
                     const SizedBox(width: 15),
 
-                    // RIGHT SIDE
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
 
-                          // TITLE + BOOKMARK
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -535,7 +502,6 @@ class Home extends StatelessWidget {
 
                           const SizedBox(height: 12),
 
-                          // DESCRIPTION
                           const Text(
                             'A fiery mix of shrimp, mussels, squid, '
                                 'and fresh veggies sautéed in Thai chili '
@@ -551,7 +517,6 @@ class Home extends StatelessWidget {
 
                           const SizedBox(height: 15),
 
-                          // REACTIONS + COMMENTS
                           Row(
                             children: [
 
@@ -564,42 +529,33 @@ class Home extends StatelessWidget {
                                   color: Colors.black,
                                   borderRadius: BorderRadius.circular(25),
                                 ),
-
                                 child: const Row(
                                   children: [
 
                                     Text(
                                       '🍤',
-                                      style: TextStyle(
-                                        fontSize: 20,
-                                      ),
+                                      style: TextStyle(fontSize: 20),
                                     ),
 
                                     SizedBox(width: 5),
 
                                     Text(
                                       '🌶️',
-                                      style: TextStyle(
-                                        fontSize: 20,
-                                      ),
+                                      style: TextStyle(fontSize: 20),
                                     ),
 
                                     SizedBox(width: 5),
 
                                     Text(
                                       '🍅',
-                                      style: TextStyle(
-                                        fontSize: 20,
-                                      ),
+                                      style: TextStyle(fontSize: 20),
                                     ),
 
                                     SizedBox(width: 5),
 
                                     Text(
                                       '🥬',
-                                      style: TextStyle(
-                                        fontSize: 20,
-                                      ),
+                                      style: TextStyle(fontSize: 20),
                                     ),
                                   ],
                                 ),
@@ -607,28 +563,26 @@ class Home extends StatelessWidget {
 
                               const Spacer(),
 
-                              Container(
-                                child: Row(
-                                  children: [
+                              const Row(
+                                children: [
 
-                                    const Icon(
-                                      Icons.chat_bubble,
+                                  Icon(
+                                    Icons.chat_bubble,
+                                    color: Colors.white,
+                                    size: 15,
+                                  ),
+
+                                  SizedBox(width: 5),
+
+                                  Text(
+                                    '12',
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.bold,
                                       color: Colors.white,
-                                      size: 15,
                                     ),
-
-                                    const SizedBox(width: 5),
-
-                                    const Text(
-                                      '12',
-                                      style: TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),
@@ -645,7 +599,7 @@ class Home extends StatelessWidget {
         ),
       ),
 
-      // NAV BAR
+      // ---------------- BOTTOM NAV BAR ----------------
       bottomNavigationBar: BottomAppBar(
         color: const Color(0xFF373737),
         shape: const CircularNotchedRectangle(),
@@ -659,12 +613,10 @@ class Home extends StatelessWidget {
 
               // HOME
               GestureDetector(
-                onTap: () {
-                  // Home action
-                },
-                child: Column(
+                onTap: () {},
+                child: const Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: const [
+                  children: [
                     Icon(
                       Icons.home,
                       color: Colors.green,
@@ -688,9 +640,9 @@ class Home extends StatelessWidget {
                     AppRoutes.workout,
                   );
                 },
-                child: Column(
+                child: const Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: const [
+                  children: [
                     Icon(
                       Icons.fitness_center,
                       color: Colors.white,
@@ -706,7 +658,7 @@ class Home extends StatelessWidget {
                 ),
               ),
 
-              // EMPTY SPACE FOR CENTER BUTTON
+              // EMPTY SPACE
               const SizedBox(width: 60),
 
               // MEAL
@@ -717,9 +669,9 @@ class Home extends StatelessWidget {
                     AppRoutes.meal,
                   );
                 },
-                child: Column(
+                child: const Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: const [
+                  children: [
                     Icon(
                       Icons.restaurant,
                       color: Colors.white,
@@ -743,9 +695,9 @@ class Home extends StatelessWidget {
                     AppRoutes.profile,
                   );
                 },
-                child: Column(
+                child: const Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: const [
+                  children: [
                     Icon(
                       Icons.person,
                       color: Colors.white,
@@ -765,7 +717,7 @@ class Home extends StatelessWidget {
         ),
       ),
 
-      // BUTTON
+      // ---------------- GRAPH BUTTON ----------------
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           Navigator.pushNamed(
@@ -790,6 +742,34 @@ class Home extends StatelessWidget {
 
       floatingActionButtonLocation:
       FloatingActionButtonLocation.centerDocked,
+
+      // ---------------- CONTACT BUTTON ----------------
+      persistentFooterButtons: [
+        Align(
+          alignment: Alignment.centerRight,
+          child: Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: FloatingActionButton.small(
+              heroTag: "contactButton",
+              backgroundColor: Colors.green,
+              elevation: 6,
+
+              onPressed: () {
+                Navigator.pushNamed(
+                  context,
+                  AppRoutes.contact_form,
+                );
+
+              },
+
+              child: const Icon(
+                Icons.contact_mail,
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 

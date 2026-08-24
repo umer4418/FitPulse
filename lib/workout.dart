@@ -1,8 +1,34 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'app_routes.dart';
 
 class Workout extends StatelessWidget {
   const Workout({super.key});
+
+  // ==========================================================
+  // SHOW TIMER POPUP
+  // ==========================================================
+
+  void _showTimerDialog(
+      BuildContext context,
+      String workoutName,
+      String duration,
+      ) {
+    // Convert "35 min" into seconds
+    final int minutes =
+        int.tryParse(duration.replaceAll(RegExp(r'[^0-9]'), '')) ?? 1;
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        return WorkoutTimerDialog(
+          workoutName: workoutName,
+          initialSeconds: minutes * 60,
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -122,13 +148,11 @@ class Workout extends StatelessWidget {
                     end: Alignment.bottomRight,
                   ),
 
-                  borderRadius:
-                  BorderRadius.circular(22),
+                  borderRadius: BorderRadius.circular(22),
                 ),
 
                 child: Column(
-                  crossAxisAlignment:
-                  CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
 
                   children: [
 
@@ -168,15 +192,12 @@ class Workout extends StatelessWidget {
                     const SizedBox(height: 18),
 
                     ClipRRect(
-                      borderRadius:
-                      BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(10),
 
-                      child:
-                      const LinearProgressIndicator(
+                      child: const LinearProgressIndicator(
                         value: 0.8,
                         minHeight: 9,
-                        backgroundColor:
-                        Colors.white24,
+                        backgroundColor: Colors.white24,
 
                         valueColor:
                         AlwaysStoppedAnimation<Color>(
@@ -233,6 +254,7 @@ class Workout extends StatelessWidget {
 
               const SizedBox(height: 15),
 
+              // FULL BODY
               _workoutCard(
                 icon: Icons.fitness_center,
                 title: "Full Body Strength",
@@ -240,10 +262,19 @@ class Workout extends StatelessWidget {
                 "Build strength and improve your endurance.",
                 duration: "35 min",
                 calories: "320 kcal",
+
+                onStart: () {
+                  _showTimerDialog(
+                    context,
+                    "Full Body Strength",
+                    "35 min",
+                  );
+                },
               ),
 
               const SizedBox(height: 15),
 
+              // CARDIO
               _workoutCard(
                 icon: Icons.directions_run,
                 title: "Cardio Blast",
@@ -251,6 +282,14 @@ class Workout extends StatelessWidget {
                 "Burn calories with a high intensity workout.",
                 duration: "25 min",
                 calories: "280 kcal",
+
+                onStart: () {
+                  _showTimerDialog(
+                    context,
+                    "Cardio Blast",
+                    "25 min",
+                  );
+                },
               ),
 
               const SizedBox(height: 25),
@@ -342,8 +381,7 @@ class Workout extends StatelessWidget {
               _categoryTile(
                 icon: Icons.fitness_center,
                 title: "Strength Training",
-                subtitle:
-                "Build muscle and strength",
+                subtitle: "Build muscle and strength",
 
                 onTap: () {
                   Navigator.pushNamed(
@@ -362,8 +400,7 @@ class Workout extends StatelessWidget {
               _categoryTile(
                 icon: Icons.directions_run,
                 title: "Cardio",
-                subtitle:
-                "Improve heart health",
+                subtitle: "Improve heart health",
 
                 onTap: () {
                   Navigator.pushNamed(
@@ -382,8 +419,7 @@ class Workout extends StatelessWidget {
               _categoryTile(
                 icon: Icons.self_improvement,
                 title: "Yoga & Flexibility",
-                subtitle:
-                "Relax and improve flexibility",
+                subtitle: "Relax and improve flexibility",
 
                 onTap: () {
                   Navigator.pushNamed(
@@ -595,13 +631,13 @@ class Workout extends StatelessWidget {
     required String description,
     required String duration,
     required String calories,
+    required VoidCallback onStart,
   }) {
 
     return Container(
       width: double.infinity,
 
-      padding:
-      const EdgeInsets.all(15),
+      padding: const EdgeInsets.all(15),
 
       decoration: BoxDecoration(
         color: const Color(0xFF001500),
@@ -710,8 +746,12 @@ class Workout extends StatelessWidget {
 
               const Spacer(),
 
+              // ==================================================
+              // START BUTTON
+              // ==================================================
+
               ElevatedButton(
-                onPressed: () {},
+                onPressed: onStart,
 
                 style:
                 ElevatedButton.styleFrom(
@@ -889,6 +929,437 @@ class Workout extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+
+// =================================================================
+// WORKOUT TIMER DIALOG
+// =================================================================
+
+class WorkoutTimerDialog extends StatefulWidget {
+  final String workoutName;
+  final int initialSeconds;
+
+  const WorkoutTimerDialog({
+    super.key,
+    required this.workoutName,
+    required this.initialSeconds,
+  });
+
+  @override
+  State<WorkoutTimerDialog> createState() =>
+      _WorkoutTimerDialogState();
+}
+
+
+// =================================================================
+// TIMER STATE
+// =================================================================
+
+class _WorkoutTimerDialogState
+    extends State<WorkoutTimerDialog> {
+
+  Timer? _timer;
+
+  late int _remainingSeconds;
+
+  bool _isRunning = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _remainingSeconds =
+        widget.initialSeconds;
+
+    // Automatically start timer
+    _startTimer();
+  }
+
+  // =============================================================
+  // START TIMER
+  // =============================================================
+
+  void _startTimer() {
+
+    if (_isRunning) {
+      return;
+    }
+
+    setState(() {
+      _isRunning = true;
+    });
+
+    _timer = Timer.periodic(
+      const Duration(seconds: 1),
+          (timer) {
+
+        if (_remainingSeconds > 0) {
+
+          setState(() {
+            _remainingSeconds--;
+          });
+
+        } else {
+
+          _timer?.cancel();
+
+          setState(() {
+            _isRunning = false;
+          });
+        }
+      },
+    );
+  }
+
+  // =============================================================
+  // STOP TIMER
+  // =============================================================
+
+  void _stopTimer() {
+
+    _timer?.cancel();
+
+    setState(() {
+      _isRunning = false;
+    });
+  }
+
+  // =============================================================
+  // RESUME TIMER
+  // =============================================================
+
+  void _resumeTimer() {
+
+    if (_remainingSeconds <= 0) {
+      return;
+    }
+
+    _startTimer();
+  }
+
+  // =============================================================
+  // RESET TIMER
+  // =============================================================
+
+  void _resetTimer() {
+
+    _timer?.cancel();
+
+    setState(() {
+
+      _remainingSeconds =
+          widget.initialSeconds;
+
+      _isRunning = false;
+    });
+  }
+
+  // =============================================================
+  // FORMAT TIMER
+  // =============================================================
+
+  String _formatTime() {
+
+    final int minutes =
+        _remainingSeconds ~/ 60;
+
+    final int seconds =
+        _remainingSeconds % 60;
+
+    return
+      '${minutes.toString().padLeft(2, '0')}:'
+          '${seconds.toString().padLeft(2, '0')}';
+  }
+
+  // =============================================================
+  // DISPOSE
+  // =============================================================
+
+  @override
+  void dispose() {
+
+    _timer?.cancel();
+
+    super.dispose();
+  }
+
+  // =============================================================
+  // BUILD TIMER POPUP
+  // =============================================================
+
+  @override
+  Widget build(BuildContext context) {
+
+    return AlertDialog(
+      backgroundColor:
+      const Color(0xFF001500),
+
+      shape:
+      RoundedRectangleBorder(
+        borderRadius:
+        BorderRadius.circular(25),
+      ),
+
+      title: Column(
+        children: [
+
+          const Icon(
+            Icons.timer,
+            color: Colors.lightGreen,
+            size: 55,
+          ),
+
+          const SizedBox(height: 10),
+
+          Text(
+            widget.workoutName,
+            textAlign: TextAlign.center,
+
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 20,
+              fontWeight:
+              FontWeight.bold,
+            ),
+          ),
+
+          const SizedBox(height: 5),
+
+          const Text(
+            "Workout Timer",
+            style: TextStyle(
+              color: Colors.grey,
+              fontSize: 14,
+            ),
+          ),
+        ],
+      ),
+
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+
+        children: [
+
+          const SizedBox(height: 15),
+
+          // =====================================================
+          // TIMER
+          // =====================================================
+
+          Container(
+            width: 200,
+            height: 200,
+
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+
+              border: Border.all(
+                color: Colors.lightGreen,
+                width: 5,
+              ),
+
+              color: const Color(0xFF002300),
+            ),
+
+            child: Center(
+              child: Text(
+                _formatTime(),
+
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 45,
+                  fontWeight:
+                  FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 25),
+
+          // =====================================================
+          // RUNNING STATUS
+          // =====================================================
+
+          Text(
+            _isRunning
+                ? "Workout in progress"
+                : _remainingSeconds == 0
+                ? "Workout completed!"
+                : "Workout paused",
+
+            style: TextStyle(
+              color: _isRunning
+                  ? Colors.lightGreen
+                  : Colors.orange,
+
+              fontSize: 14,
+              fontWeight:
+              FontWeight.bold,
+            ),
+          ),
+
+          const SizedBox(height: 20),
+
+          // =====================================================
+          // STOP + RESUME
+          // =====================================================
+
+          Row(
+            mainAxisAlignment:
+            MainAxisAlignment.center,
+
+            children: [
+
+              // STOP
+              Expanded(
+                child: ElevatedButton.icon(
+                  onPressed:
+                  _isRunning
+                      ? _stopTimer
+                      : null,
+
+                  icon: const Icon(
+                    Icons.pause,
+                  ),
+
+                  label:
+                  const Text("Stop"),
+
+                  style:
+                  ElevatedButton.styleFrom(
+                    backgroundColor:
+                    Colors.orange,
+
+                    foregroundColor:
+                    Colors.white,
+
+                    padding:
+                    const EdgeInsets.symmetric(
+                      vertical: 12,
+                    ),
+
+                    shape:
+                    RoundedRectangleBorder(
+                      borderRadius:
+                      BorderRadius.circular(15),
+                    ),
+                  ),
+                ),
+              ),
+
+              const SizedBox(width: 10),
+
+              // RESUME
+              Expanded(
+                child: ElevatedButton.icon(
+                  onPressed:
+                  !_isRunning &&
+                      _remainingSeconds > 0
+                      ? _resumeTimer
+                      : null,
+
+                  icon: const Icon(
+                    Icons.play_arrow,
+                  ),
+
+                  label:
+                  const Text("Resume"),
+
+                  style:
+                  ElevatedButton.styleFrom(
+                    backgroundColor:
+                    Colors.green,
+
+                    foregroundColor:
+                    Colors.white,
+
+                    padding:
+                    const EdgeInsets.symmetric(
+                      vertical: 12,
+                    ),
+
+                    shape:
+                    RoundedRectangleBorder(
+                      borderRadius:
+                      BorderRadius.circular(15),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 12),
+
+          // =====================================================
+          // RESET
+          // =====================================================
+
+          SizedBox(
+            width: double.infinity,
+
+            child: ElevatedButton.icon(
+              onPressed: _resetTimer,
+
+              icon: const Icon(
+                Icons.restart_alt,
+              ),
+
+              label:
+              const Text("Reset"),
+
+              style:
+              ElevatedButton.styleFrom(
+                backgroundColor:
+                Colors.red,
+
+                foregroundColor:
+                Colors.white,
+
+                padding:
+                const EdgeInsets.symmetric(
+                  vertical: 12,
+                ),
+
+                shape:
+                RoundedRectangleBorder(
+                  borderRadius:
+                  BorderRadius.circular(15),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+
+      // ==========================================================
+      // CLOSE BUTTON
+      // ==========================================================
+
+      actions: [
+
+        TextButton(
+          onPressed: () {
+
+            _timer?.cancel();
+
+            Navigator.pop(context);
+          },
+
+          child: const Text(
+            "Close",
+
+            style: TextStyle(
+              color: Colors.lightGreen,
+              fontSize: 15,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

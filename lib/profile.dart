@@ -21,10 +21,8 @@ class _ProfileState extends State<Profile> {
   String profileEmail = "umer@example.com";
   String profilePhone = "";
   String profileMessage = "Fitness Enthusiast";
-
   String profileHeight = "175";
   String profileWeight = "70";
-
   File? selectedProfileImage;
 
   // ============================================================
@@ -33,14 +31,13 @@ class _ProfileState extends State<Profile> {
 
   Future<void> pickProfileImage() async {
     final ImagePicker picker = ImagePicker();
-
     final XFile? image = await picker.pickImage(source: ImageSource.gallery);
-
     if (image != null) {
       setState(() {
         selectedProfileImage = File(image.path);
       });
     }
+
   }
 
   // ============================================================
@@ -49,17 +46,11 @@ class _ProfileState extends State<Profile> {
 
   void showCreateProfile() {
     final TextEditingController nameController = TextEditingController();
-
     final TextEditingController emailController = TextEditingController();
-
     final TextEditingController phoneController = TextEditingController();
-
     final TextEditingController heightController = TextEditingController();
-
     final TextEditingController weightController = TextEditingController();
-
     final TextEditingController messageController = TextEditingController();
-
     File? newProfileImage;
 
     showModalBottomSheet(
@@ -105,7 +96,6 @@ class _ProfileState extends State<Profile> {
                     GestureDetector(
                       onTap: () async {
                         final ImagePicker picker = ImagePicker();
-
                         final XFile? image = await picker.pickImage(
                           source: ImageSource.gallery,
                         );
@@ -192,6 +182,7 @@ class _ProfileState extends State<Profile> {
                       label: "Name",
                       hint: "Enter your name",
                       icon: Icons.person_outline,
+                      keyboardType: TextInputType.text,
                     ),
 
                     const SizedBox(height: 15),
@@ -256,6 +247,7 @@ class _ProfileState extends State<Profile> {
                       label: "Message",
                       hint: "Write something about yourself",
                       icon: Icons.message_outlined,
+                      keyboardType: TextInputType.text,
                       maxLines: 3,
                     ),
 
@@ -378,31 +370,20 @@ class _ProfileState extends State<Profile> {
     required IconData icon,
 
     TextInputType keyboardType = TextInputType.text,
-
     int maxLines = 1,
   }) {
     return TextField(
       controller: controller,
-
       keyboardType: keyboardType,
-
       maxLines: maxLines,
-
       style: const TextStyle(color: Colors.white),
-
       decoration: InputDecoration(
         labelText: label,
-
         hintText: hint,
-
         labelStyle: const TextStyle(color: Colors.lightGreen),
-
         hintStyle: const TextStyle(color: Colors.grey),
-
         prefixIcon: Icon(icon, color: Colors.lightGreen),
-
         filled: true,
-
         fillColor: const Color(0xFF2B2B2B),
 
         border: OutlineInputBorder(
@@ -413,7 +394,6 @@ class _ProfileState extends State<Profile> {
 
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(17),
-
           borderSide: const BorderSide(color: Colors.lightGreen, width: 2),
         ),
       ),

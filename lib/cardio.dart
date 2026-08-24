@@ -57,9 +57,7 @@ class _CardioPageState extends State<CardioPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
-            // =====================================================
             // CARDIO BANNER
-            // =====================================================
 
             Container(
               height: 190,
@@ -125,9 +123,7 @@ class _CardioPageState extends State<CardioPage> {
 
             const SizedBox(height: 25),
 
-            // =====================================================
             // TIMER CARD
-            // =====================================================
 
             Container(
               width: double.infinity,
@@ -301,9 +297,7 @@ class _CardioPageState extends State<CardioPage> {
 
             const SizedBox(height: 25),
 
-            // =====================================================
             // STATS
-            // =====================================================
 
             Row(
               children: [
@@ -334,9 +328,7 @@ class _CardioPageState extends State<CardioPage> {
 
             const SizedBox(height: 30),
 
-            // =====================================================
             // WORKOUT TITLE
-            // =====================================================
 
             const Text(
               "Cardio Workouts",
@@ -349,9 +341,7 @@ class _CardioPageState extends State<CardioPage> {
 
             const SizedBox(height: 15),
 
-            // =====================================================
             // WORKOUT CARDS
-            // =====================================================
 
             _workoutCard(
               Icons.directions_run,
@@ -388,9 +378,7 @@ class _CardioPageState extends State<CardioPage> {
     );
   }
 
-  // =========================================================
   // STAT CARD
-  // =========================================================
 
   static Widget _statCard(
       IconData icon,
@@ -444,9 +432,7 @@ class _CardioPageState extends State<CardioPage> {
     );
   }
 
-  // =========================================================
   // WORKOUT CARD
-  // =========================================================
 
   static Widget _workoutCard(
       IconData icon,
