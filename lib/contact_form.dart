@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'app_routes.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:io';
 
 class ContactForm extends StatefulWidget {
   const ContactForm({super.key});
@@ -20,6 +23,69 @@ class _ContactFormState extends State<ContactForm> {
   final TextEditingController messageController = TextEditingController();
 
   String? selectedGender;
+  String? selectedfitnessgoal;
+  //variable selectedimage having file type
+  File? selectedImage;
+
+
+  Future<void> pickImage() async{
+    final ImagePicker picker = ImagePicker();
+    final XFile? image = await picker.pickImage(source: ImageSource.gallery,);
+
+    if(image!= null){
+      setState(() {
+
+        selectedImage= File(image.path);
+      });
+    }
+  }
+
+  Future<void> saveFormData() async{
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    await prefs.setString(
+      'First Name',
+    fnameController.text,
+      );
+    await prefs.setString(
+    'Last Name',
+      lnameController.text,
+    );
+    await prefs.setString(
+      'email',
+      emailController.text,
+    );
+    await prefs.setString(
+      'phone',
+      phoneController.text,
+    );
+    await prefs.setString(
+      'gender',
+      selectedGender ?? '',
+    );
+    await prefs.setString(
+      'fitnessGoal',
+      selectedfitnessgoal ?? '',
+    );
+    await prefs.setString(
+      'height',
+      heightController.text,
+    );
+    await prefs.setString(
+      'weight',
+      weightController.text,
+    );
+    await prefs.setString(
+      'message',
+      messageController.text,
+    );
+    if(selectedImage!=null){
+      await prefs.setString(
+        'profile Image',
+        selectedImage!.path,
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +103,40 @@ class _ContactFormState extends State<ContactForm> {
           child: Column(
             children: [
 
+              GestureDetector(
+                onTap: pickImage,
+                  child: Stack(
+                    alignment: Alignment.bottomRight,
+                    children: [
+                      CircleAvatar(
+                        radius: 60,
+                        backgroundColor: Colors.grey,
+
+                        backgroundImage: selectedImage != null
+                            ? FileImage(selectedImage!)
+                            : null,
+
+                        child: selectedImage == null
+                            ? const Icon(Icons.person,
+                             size: 60,
+                            color: Colors.grey,)
+                            :null,
+                      ),
+                      Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: const BoxDecoration(
+                          color: Colors.green,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(Icons.camera_alt,
+                          color: Colors.white,
+                          size: 22,
+                        ),
+                      ),
+                    ],
+                  ),
+              ),
+              const SizedBox(height: 15),
               TextFormField(
                 controller: fnameController,
                 keyboardType: TextInputType.text,
@@ -114,6 +214,50 @@ class _ContactFormState extends State<ContactForm> {
                 },
               ),
 
+
+              const SizedBox(height: 15),
+
+              DropdownButtonFormField<String>(
+                value: selectedfitnessgoal,
+                decoration: const InputDecoration(
+
+                  labelText: "Select Fitness Goal",
+                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.person),
+                ),
+                items: const[
+                  DropdownMenuItem(
+                    value: "Weight Loss",
+                    child: Text("Weight Loss"),
+                  ),
+                  DropdownMenuItem(
+                    value: "Muscle Gain",
+                    child: Text("Muscle Gain"),
+                  ),
+                  DropdownMenuItem(
+                    value: "Improve Fitness",
+                    child: Text("Improve Fitness"),
+                  ),
+                  DropdownMenuItem(
+                    value: "Build Strength",
+                    child: Text("Build Strength"),
+                  ),
+                  DropdownMenuItem(
+                    value: "Improve Endurance",
+                    child: Text("Improve Endurance"),
+                  ),
+                  DropdownMenuItem(
+                    value: "General Health",
+                    child: Text("General Health"),
+                  ),
+                ],
+                onChanged: (value){
+                  setState(() {
+                    selectedGender = value;
+                  });
+                },
+              ),
+
               const SizedBox(height: 15),
 
               TextFormField(
@@ -126,6 +270,7 @@ class _ContactFormState extends State<ContactForm> {
                   prefixIcon: Icon(Icons.height),
                 ),
               ),
+
               const SizedBox(height: 15),
 
               TextFormField(
