@@ -253,7 +253,7 @@ class _ContactFormState extends State<ContactForm> {
                 ],
                 onChanged: (value){
                   setState(() {
-                    selectedGender = value;
+                    selectedfitnessgoal = value;
                   });
                 },
               ),

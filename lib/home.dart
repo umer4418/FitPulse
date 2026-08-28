@@ -3,7 +3,6 @@ import 'app_routes.dart';
 
 class Home extends StatelessWidget {
   const Home({super.key});
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -667,7 +666,7 @@ class Home extends StatelessWidget {
               onPressed: () {
                 Navigator.pushNamed(
                   context,
-                  AppRoutes.contact_form,
+                  AppRoutes.contactForm,
                 );
               },
 
@@ -700,7 +699,7 @@ class Home extends StatelessWidget {
               onPressed: () {
                 Navigator.pushNamed(
                   context,
-                  AppRoutes.profile_view,
+                  AppRoutes.profileView,
                 );
               },
 
